@@ -13,7 +13,7 @@
                 <ui:Label name="LblDistribution" text="Distribuição" class="section-label" />
                 <ui:DropdownField name="DropdownDistribution" class="dropdown-field" focusable="true" />
 
-                <ui:Label name="LblParticles" text="Planetas em Órbita" class="section-label" />
+                <ui:Label name="LblParticles" text="Planetas" class="section-label" />
                 <ui:VisualElement class="preset-row">
                     <ui:Button name="BtnCount100" text="100" class="preset-btn" focusable="true" />
                     <ui:Button name="BtnCount500" text="500" class="preset-btn" focusable="true" />
@@ -30,27 +30,13 @@
                     <ui:Button name="BtnCell3r" text="3r" class="preset-btn" focusable="true" />
                     <ui:Button name="BtnCell4r" text="4r" class="preset-btn" focusable="true" />
                 </ui:VisualElement>
-                <ui:Slider name="SliderCellMult" low-value="2" high-value="6" value="2" show-input-field="true" class="slider-control" focusable="true" />
-
-                <ui:VisualElement class="section-box">
-                    <ui:Label name="LblPlanetParams" text="Parâmetros dos Planetas" class="section-label" />
-                    <ui:Slider name="SliderPlanetRadius" label="Raio dos Planetas" low-value="0.05" high-value="0.80" value="0.22" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderPlanetSpeed" label="Velocidade Base" low-value="0" high-value="20" value="4.5" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderRestitution" label="Elasticidade" low-value="0.05" high-value="1" value="0.60" show-input-field="true" class="slider-control" focusable="true" />
-                </ui:VisualElement>
 
                 <ui:VisualElement class="section-box">
                     <ui:Label name="TitleBlackHole" text="BURACO NEGRO" class="section-label-accent" />
                     <ui:Toggle name="ToggleBhActive" text="Gravidade Ativa" value="true" class="toggle-item" focusable="true" />
                     <ui:Toggle name="ToggleBhPlaceMode" text="Mover com Clique Esquerdo" value="false" class="toggle-item" focusable="true" />
-                    <ui:Slider name="SliderBhGravity" label="Força Gravitacional" low-value="0" high-value="150" value="32" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhSpin" label="Velocidade Orbital" low-value="0" high-value="25" value="6.5" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhDamping" label="Decaimento Orbital" low-value="0" high-value="3" value="0.35" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhCoreRadius" label="Raio do Horizonte" low-value="0.3" high-value="6" value="1.1" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhPullRadius" label="Raio de Atração" low-value="2" high-value="55" value="28" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhPosX" label="Posição X" low-value="-19" high-value="19" value="0" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Slider name="SliderBhPosY" label="Posição Y" low-value="-11" high-value="11" value="0" show-input-field="true" class="slider-control" focusable="true" />
-                    <ui:Toggle name="ToggleBhConsume" text="Engolir e Respawnar" value="false" class="toggle-item" focusable="true" />
+                    <ui:Slider name="SliderBhGravity" label="Gravidade" low-value="0" high-value="150" value="32" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhSpin" label="Vel. Orbital" low-value="0" high-value="25" value="6.5" show-input-field="true" class="slider-control" focusable="true" />
                     <ui:Button name="BtnBhCenter" text="Centralizar (0, 0)" class="action-btn" focusable="true" />
                 </ui:VisualElement>
 
@@ -59,11 +45,9 @@
                 <ui:Toggle name="ToggleOccupied" text="Células Ocupadas" value="true" class="toggle-item" focusable="true" />
                 <ui:Toggle name="ToggleCollisions" text="Destacar Colisões" value="true" class="toggle-item" focusable="true" />
                 <ui:Toggle name="ToggleNeighbors" text="Vizinhos Selecionados" value="true" class="toggle-item" focusable="true" />
-                <ui:Toggle name="ToggleBhGizmos" text="Raios do Buraco Negro" value="true" class="toggle-item" focusable="true" />
             </ui:ScrollView>
 
             <ui:VisualElement class="divider" />
-            <ui:Slider name="SliderSimSpeed" label="Vel. Simulação" low-value="0.1" high-value="3" value="1" show-input-field="true" class="slider-control" focusable="true" />
             <ui:VisualElement class="row">
                 <ui:Button name="BtnPause" text="Pausar" class="action-btn" focusable="true" />
                 <ui:Button name="BtnReset" text="Reiniciar" class="action-btn" focusable="true" />
@@ -75,8 +59,8 @@
 
         <ui:VisualElement name="TopCollapsePanel" class="collapse-bar-wrap" picking-mode="Ignore">
             <ui:VisualElement class="stat-row">
-                <ui:Label name="KeyCollapseLoad" text="CARGA DE AGLOMERAÇÃO DA GRADE" class="stat-key" />
-                <ui:Label name="ValCollapseLoad" text="0.0%" class="stat-val" />
+                <ui:Label name="KeyCollapseLoad" text="AGLOMERAÇÃO DA GRADE" class="stat-key" />
+                <ui:Label name="ValCollapseLoad" text="0.0% — Estável" class="stat-val" />
             </ui:VisualElement>
             <ui:VisualElement class="collapse-bar-track">
                 <ui:VisualElement name="CollapseBarFill" class="collapse-bar-fill" />
@@ -145,27 +129,11 @@
                 <ui:Label name="KeyMaxCell" text="Máx. por Célula" class="stat-key" />
                 <ui:Label name="ValMaxCell" text="0" class="stat-val" />
             </ui:VisualElement>
-
-            <ui:VisualElement class="divider" />
-            <ui:Label name="LblBlackHoleStatsSection" text="BURACO NEGRO" class="section-label-accent" />
-            <ui:VisualElement class="stat-row">
-                <ui:Label name="KeyBhPos" text="Posição" class="stat-key" />
-                <ui:Label name="ValBhPos" text="(0.0, 0.0)" class="stat-val" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row">
-                <ui:Label name="KeyBhCaptured" text="Planetas Atraídos / Núcleo" class="stat-key" />
-                <ui:Label name="ValBhCaptured" text="0 / 0" class="stat-val" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row">
-                <ui:Label name="KeyBhSwallowed" text="Planetas Engolidos" class="stat-key" />
-                <ui:Label name="ValBhSwallowed" text="0" class="stat-val" />
-            </ui:VisualElement>
             <ui:VisualElement class="stat-row">
                 <ui:Label name="KeyBhState" text="Regime da Grade" class="stat-key" />
                 <ui:Label name="ValBhState" text="Estável" class="stat-val" />
             </ui:VisualElement>
 
-            <ui:VisualElement class="divider" />
             <ui:Label name="LblSelection" text="" class="status-label" />
         </ui:VisualElement>
 

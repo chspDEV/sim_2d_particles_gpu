@@ -33,8 +33,8 @@ namespace ParticleSim.UI
         private static readonly List<string> DistributionChoices = new List<string>
         {
             "Uniforme",
-            "Sistemas Agrupados",
-            "Órbita / Buraco Negro",
+            "Agrupada",
+            "Buraco Negro",
             "Esparsa"
         };
 
@@ -63,35 +63,20 @@ namespace ParticleSim.UI
         private Label _valFrameTime;
         private Label _valCells;
         private Label _valMaxCell;
-        private Label _valBhPos;
-        private Label _valBhCaptured;
-        private Label _valBhSwallowed;
         private Label _valBhState;
 
         private DropdownField _dropdownMode;
         private DropdownField _dropdownDistribution;
         private SliderInt _sliderCount;
-        private Slider _sliderCellMult;
-        private Slider _sliderPlanetRadius;
-        private Slider _sliderPlanetSpeed;
-        private Slider _sliderRestitution;
-        private Slider _sliderSimSpeed;
         private Slider _sliderBhGravity;
         private Slider _sliderBhSpin;
-        private Slider _sliderBhDamping;
-        private Slider _sliderBhCoreRadius;
-        private Slider _sliderBhPullRadius;
-        private Slider _sliderBhPosX;
-        private Slider _sliderBhPosY;
 
         private Toggle _toggleBhActive;
         private Toggle _toggleBhPlaceMode;
-        private Toggle _toggleBhConsume;
         private Toggle _toggleGrid;
         private Toggle _toggleOccupied;
         private Toggle _toggleCollisions;
         private Toggle _toggleNeighbors;
-        private Toggle _toggleBhGizmos;
 
         private Button _btnBhCenter;
         private Button _btnPause;
@@ -184,35 +169,20 @@ namespace ParticleSim.UI
             _valFrameTime = root.Q<Label>("ValFrameTime");
             _valCells = root.Q<Label>("ValCells");
             _valMaxCell = root.Q<Label>("ValMaxCell");
-            _valBhPos = root.Q<Label>("ValBhPos");
-            _valBhCaptured = root.Q<Label>("ValBhCaptured");
-            _valBhSwallowed = root.Q<Label>("ValBhSwallowed");
             _valBhState = root.Q<Label>("ValBhState");
 
             _dropdownMode = root.Q<DropdownField>("DropdownMode");
             _dropdownDistribution = root.Q<DropdownField>("DropdownDistribution");
             _sliderCount = root.Q<SliderInt>("SliderCount");
-            _sliderCellMult = root.Q<Slider>("SliderCellMult");
-            _sliderPlanetRadius = root.Q<Slider>("SliderPlanetRadius");
-            _sliderPlanetSpeed = root.Q<Slider>("SliderPlanetSpeed");
-            _sliderRestitution = root.Q<Slider>("SliderRestitution");
-            _sliderSimSpeed = root.Q<Slider>("SliderSimSpeed");
             _sliderBhGravity = root.Q<Slider>("SliderBhGravity");
             _sliderBhSpin = root.Q<Slider>("SliderBhSpin");
-            _sliderBhDamping = root.Q<Slider>("SliderBhDamping");
-            _sliderBhCoreRadius = root.Q<Slider>("SliderBhCoreRadius");
-            _sliderBhPullRadius = root.Q<Slider>("SliderBhPullRadius");
-            _sliderBhPosX = root.Q<Slider>("SliderBhPosX");
-            _sliderBhPosY = root.Q<Slider>("SliderBhPosY");
 
             _toggleBhActive = root.Q<Toggle>("ToggleBhActive");
             _toggleBhPlaceMode = root.Q<Toggle>("ToggleBhPlaceMode");
-            _toggleBhConsume = root.Q<Toggle>("ToggleBhConsume");
             _toggleGrid = root.Q<Toggle>("ToggleGrid");
             _toggleOccupied = root.Q<Toggle>("ToggleOccupied");
             _toggleCollisions = root.Q<Toggle>("ToggleCollisions");
             _toggleNeighbors = root.Q<Toggle>("ToggleNeighbors");
-            _toggleBhGizmos = root.Q<Toggle>("ToggleBhGizmos");
 
             _btnBhCenter = root.Q<Button>("BtnBhCenter");
             _btnPause = root.Q<Button>("BtnPause");
@@ -258,36 +228,11 @@ namespace ParticleSim.UI
 
             if (_simulator != null)
             {
-                Vector2 halfBounds = _simulator.BoundsSize * 0.5f;
-                if (_sliderBhPosX != null)
-                {
-                    _sliderBhPosX.lowValue = -halfBounds.x + 0.5f;
-                    _sliderBhPosX.highValue = halfBounds.x - 0.5f;
-                    _sliderBhPosX.SetValueWithoutNotify(_simulator.BlackHolePosition.x);
-                }
-
-                if (_sliderBhPosY != null)
-                {
-                    _sliderBhPosY.lowValue = -halfBounds.y + 0.5f;
-                    _sliderBhPosY.highValue = halfBounds.y - 0.5f;
-                    _sliderBhPosY.SetValueWithoutNotify(_simulator.BlackHolePosition.y);
-                }
-
                 _sliderCount?.SetValueWithoutNotify(_simulator.ParticleCount);
-                _sliderCellMult?.SetValueWithoutNotify(_simulator.CellRadiusMultiplier);
-                _sliderPlanetRadius?.SetValueWithoutNotify(_simulator.ParticleRadius);
-                _sliderPlanetSpeed?.SetValueWithoutNotify(_simulator.BaseSpeed);
-                _sliderRestitution?.SetValueWithoutNotify(_simulator.PlanetRestitution);
-                _sliderSimSpeed?.SetValueWithoutNotify(_simulator.SimulationSpeed);
-
                 _toggleBhActive?.SetValueWithoutNotify(_simulator.BlackHoleEnabled);
                 _toggleBhPlaceMode?.SetValueWithoutNotify(_simulator.PlaceBlackHoleWithLeftClick);
-                _toggleBhConsume?.SetValueWithoutNotify(_simulator.ConsumeAndRespawnPlanets);
                 _sliderBhGravity?.SetValueWithoutNotify(_simulator.BlackHoleGravity);
                 _sliderBhSpin?.SetValueWithoutNotify(_simulator.OrbitalSpinStrength);
-                _sliderBhDamping?.SetValueWithoutNotify(_simulator.OrbitalDamping);
-                _sliderBhCoreRadius?.SetValueWithoutNotify(_simulator.BlackHoleCoreRadius);
-                _sliderBhPullRadius?.SetValueWithoutNotify(_simulator.BlackHolePullRadius);
             }
 
             if (_renderer != null)
@@ -296,7 +241,6 @@ namespace ParticleSim.UI
                 _toggleOccupied?.SetValueWithoutNotify(_renderer.ShowOccupiedCells);
                 _toggleCollisions?.SetValueWithoutNotify(_renderer.HighlightCollisions);
                 _toggleNeighbors?.SetValueWithoutNotify(_renderer.ShowSelectedNeighbors);
-                _toggleBhGizmos?.SetValueWithoutNotify(_renderer.ShowBlackHoleGizmos);
             }
 
             UpdatePauseButtonText();
@@ -308,7 +252,6 @@ namespace ParticleSim.UI
             {
                 _simulator.OnMetricsUpdated += HandleMetricsUpdated;
                 _simulator.OnSelectionChanged += HandleSelectionChanged;
-                _simulator.OnBlackHolePositionChanged += HandleBlackHolePositionChanged;
             }
 
             if (_benchmarkRunner != null)
@@ -327,28 +270,16 @@ namespace ParticleSim.UI
             _dropdownMode?.RegisterValueChangedCallback(HandleModeChanged);
             _dropdownDistribution?.RegisterValueChangedCallback(HandleDistributionChanged);
             _sliderCount?.RegisterValueChangedCallback(HandleSliderCountChanged);
-            _sliderCellMult?.RegisterValueChangedCallback(HandleSliderCellMultChanged);
-            _sliderPlanetRadius?.RegisterValueChangedCallback(HandleSliderPlanetRadiusChanged);
-            _sliderPlanetSpeed?.RegisterValueChangedCallback(HandleSliderPlanetSpeedChanged);
-            _sliderRestitution?.RegisterValueChangedCallback(HandleSliderRestitutionChanged);
-            _sliderSimSpeed?.RegisterValueChangedCallback(HandleSliderSimSpeedChanged);
 
             _toggleBhActive?.RegisterValueChangedCallback(HandleToggleBhActive);
             _toggleBhPlaceMode?.RegisterValueChangedCallback(HandleToggleBhPlaceMode);
-            _toggleBhConsume?.RegisterValueChangedCallback(HandleToggleBhConsume);
             _sliderBhGravity?.RegisterValueChangedCallback(HandleSliderBhGravityChanged);
             _sliderBhSpin?.RegisterValueChangedCallback(HandleSliderBhSpinChanged);
-            _sliderBhDamping?.RegisterValueChangedCallback(HandleSliderBhDampingChanged);
-            _sliderBhCoreRadius?.RegisterValueChangedCallback(HandleSliderBhCoreRadiusChanged);
-            _sliderBhPullRadius?.RegisterValueChangedCallback(HandleSliderBhPullRadiusChanged);
-            _sliderBhPosX?.RegisterValueChangedCallback(HandleSliderBhPosXChanged);
-            _sliderBhPosY?.RegisterValueChangedCallback(HandleSliderBhPosYChanged);
 
             _toggleGrid?.RegisterValueChangedCallback(HandleToggleGrid);
             _toggleOccupied?.RegisterValueChangedCallback(HandleToggleOccupied);
             _toggleCollisions?.RegisterValueChangedCallback(HandleToggleCollisions);
             _toggleNeighbors?.RegisterValueChangedCallback(HandleToggleNeighbors);
-            _toggleBhGizmos?.RegisterValueChangedCallback(HandleToggleBhGizmos);
 
             if (_btnBhCenter != null) _btnBhCenter.clicked += HandleCenterBlackHoleClicked;
             if (_btnPause != null) _btnPause.clicked += HandlePauseClicked;
@@ -375,7 +306,6 @@ namespace ParticleSim.UI
             {
                 _simulator.OnMetricsUpdated -= HandleMetricsUpdated;
                 _simulator.OnSelectionChanged -= HandleSelectionChanged;
-                _simulator.OnBlackHolePositionChanged -= HandleBlackHolePositionChanged;
             }
 
             if (_benchmarkRunner != null)
@@ -394,28 +324,16 @@ namespace ParticleSim.UI
             _dropdownMode?.UnregisterValueChangedCallback(HandleModeChanged);
             _dropdownDistribution?.UnregisterValueChangedCallback(HandleDistributionChanged);
             _sliderCount?.UnregisterValueChangedCallback(HandleSliderCountChanged);
-            _sliderCellMult?.UnregisterValueChangedCallback(HandleSliderCellMultChanged);
-            _sliderPlanetRadius?.UnregisterValueChangedCallback(HandleSliderPlanetRadiusChanged);
-            _sliderPlanetSpeed?.UnregisterValueChangedCallback(HandleSliderPlanetSpeedChanged);
-            _sliderRestitution?.UnregisterValueChangedCallback(HandleSliderRestitutionChanged);
-            _sliderSimSpeed?.UnregisterValueChangedCallback(HandleSliderSimSpeedChanged);
 
             _toggleBhActive?.UnregisterValueChangedCallback(HandleToggleBhActive);
             _toggleBhPlaceMode?.UnregisterValueChangedCallback(HandleToggleBhPlaceMode);
-            _toggleBhConsume?.UnregisterValueChangedCallback(HandleToggleBhConsume);
             _sliderBhGravity?.UnregisterValueChangedCallback(HandleSliderBhGravityChanged);
             _sliderBhSpin?.UnregisterValueChangedCallback(HandleSliderBhSpinChanged);
-            _sliderBhDamping?.UnregisterValueChangedCallback(HandleSliderBhDampingChanged);
-            _sliderBhCoreRadius?.UnregisterValueChangedCallback(HandleSliderBhCoreRadiusChanged);
-            _sliderBhPullRadius?.UnregisterValueChangedCallback(HandleSliderBhPullRadiusChanged);
-            _sliderBhPosX?.UnregisterValueChangedCallback(HandleSliderBhPosXChanged);
-            _sliderBhPosY?.UnregisterValueChangedCallback(HandleSliderBhPosYChanged);
 
             _toggleGrid?.UnregisterValueChangedCallback(HandleToggleGrid);
             _toggleOccupied?.UnregisterValueChangedCallback(HandleToggleOccupied);
             _toggleCollisions?.UnregisterValueChangedCallback(HandleToggleCollisions);
             _toggleNeighbors?.UnregisterValueChangedCallback(HandleToggleNeighbors);
-            _toggleBhGizmos?.UnregisterValueChangedCallback(HandleToggleBhGizmos);
 
             if (_btnBhCenter != null) _btnBhCenter.clicked -= HandleCenterBlackHoleClicked;
             if (_btnPause != null) _btnPause.clicked -= HandlePauseClicked;
@@ -458,10 +376,6 @@ namespace ParticleSim.UI
             if (_valCells != null) _valCells.text = $"{m.occupiedCellsCount} / {m.totalCellsCount}";
             if (_valMaxCell != null) _valMaxCell.text = m.maxParticlesInCell.ToString();
 
-            if (_valBhPos != null) _valBhPos.text = $"({m.blackHolePosition.x:F1}, {m.blackHolePosition.y:F1})";
-            if (_valBhCaptured != null) _valBhCaptured.text = $"{m.planetsInPullRadius} / {m.planetsInCoreZone}";
-            if (_valBhSwallowed != null) _valBhSwallowed.text = m.planetsSwallowedCount.ToString();
-
             _toggleBhActive?.SetValueWithoutNotify(m.blackHoleEnabled);
 
             if (_topCollapsePanel != null)
@@ -471,35 +385,24 @@ namespace ParticleSim.UI
                     : DisplayStyle.None;
             }
 
+            string regimeLabel;
+            if (m.gridRegime == GridRegimeState.Collapsed)
+            {
+                regimeLabel = "Colapso O(N²)";
+            }
+            else if (m.gridRegime == GridRegimeState.HighDensity)
+            {
+                regimeLabel = "Alta Densidade";
+            }
+            else
+            {
+                regimeLabel = "Estável";
+            }
+
             float loadClamped = Mathf.Clamp(m.clusteringLoadPercent, 0f, 100f);
-            if (_valCollapseLoad != null) _valCollapseLoad.text = $"{loadClamped:F1}%";
+            if (_valCollapseLoad != null) _valCollapseLoad.text = $"{loadClamped:F1}% — {regimeLabel}";
             if (_collapseBarFill != null) _collapseBarFill.style.width = Length.Percent(loadClamped);
-
-            if (_valBhState != null)
-            {
-                if (m.gridRegime == GridRegimeState.Collapsed)
-                {
-                    _valBhState.text = "Colapso O(N²)";
-                }
-                else if (m.gridRegime == GridRegimeState.HighDensity)
-                {
-                    _valBhState.text = "Alta Densidade";
-                }
-                else
-                {
-                    _valBhState.text = "Estável (Espalhado)";
-                }
-            }
-        }
-
-        private void HandleBlackHolePositionChanged(Vector2 pos)
-        {
-            _sliderBhPosX?.SetValueWithoutNotify(pos.x);
-            _sliderBhPosY?.SetValueWithoutNotify(pos.y);
-            if (_valBhPos != null)
-            {
-                _valBhPos.text = $"({pos.x:F1}, {pos.y:F1})";
-            }
+            if (_valBhState != null) _valBhState.text = regimeLabel;
         }
 
         private void HandleSelectionChanged(int index)
@@ -518,9 +421,8 @@ namespace ParticleSim.UI
 
             ParticleData p = _simulator.Particles[index];
             int cell = _simulator.Engine.Grid.TotalCells > 0 ? _simulator.Engine.Grid.GetCellIndex(p.position) : -1;
-            float distToHole = Vector2.Distance(p.position, _simulator.BlackHolePosition);
             _lblSelection.style.display = DisplayStyle.Flex;
-            _lblSelection.text = $"ID: #{p.id} | Célula: {cell} | r={p.radius:F2}\nPos: ({p.position.x:F2}, {p.position.y:F2}) | Vel: {p.velocity.magnitude:F2} | d(BN): {distToHole:F2}";
+            _lblSelection.text = $"Selecionado #{p.id} | Célula: {cell} | Vel: {p.velocity.magnitude:F2}";
         }
 
         private void HandlePanelPointerEnter(PointerEnterEvent evt)
@@ -553,47 +455,16 @@ namespace ParticleSim.UI
         }
 
         private void HandleSliderCountChanged(ChangeEvent<int> evt) => _simulator?.SetParticleCount(evt.newValue);
-        private void HandleSliderCellMultChanged(ChangeEvent<float> evt) => _simulator?.SetCellRadiusMultiplier(evt.newValue);
-        private void HandleSliderPlanetRadiusChanged(ChangeEvent<float> evt) => _simulator?.SetParticleRadius(evt.newValue);
-        private void HandleSliderPlanetSpeedChanged(ChangeEvent<float> evt) => _simulator?.SetBaseSpeed(evt.newValue);
-        private void HandleSliderRestitutionChanged(ChangeEvent<float> evt) => _simulator?.SetPlanetRestitution(evt.newValue);
-        private void HandleSliderSimSpeedChanged(ChangeEvent<float> evt) => _simulator?.SetSimulationSpeed(evt.newValue);
-
         private void HandleToggleBhActive(ChangeEvent<bool> evt) => _simulator?.SetBlackHoleEnabled(evt.newValue);
         private void HandleToggleBhPlaceMode(ChangeEvent<bool> evt) => _simulator?.SetPlaceBlackHoleWithLeftClick(evt.newValue);
-        private void HandleToggleBhConsume(ChangeEvent<bool> evt) => _simulator?.SetConsumeAndRespawnPlanets(evt.newValue);
         private void HandleSliderBhGravityChanged(ChangeEvent<float> evt) => _simulator?.SetBlackHoleGravity(evt.newValue);
         private void HandleSliderBhSpinChanged(ChangeEvent<float> evt) => _simulator?.SetOrbitalSpinStrength(evt.newValue);
-        private void HandleSliderBhDampingChanged(ChangeEvent<float> evt) => _simulator?.SetOrbitalDamping(evt.newValue);
-
-        private void HandleSliderBhCoreRadiusChanged(ChangeEvent<float> evt)
-        {
-            if (_simulator == null) return;
-            _simulator.SetBlackHoleCoreRadius(evt.newValue);
-            _sliderBhPullRadius?.SetValueWithoutNotify(_simulator.BlackHolePullRadius);
-        }
-
-        private void HandleSliderBhPullRadiusChanged(ChangeEvent<float> evt) => _simulator?.SetBlackHolePullRadius(evt.newValue);
-
-        private void HandleSliderBhPosXChanged(ChangeEvent<float> evt)
-        {
-            if (_simulator == null) return;
-            _simulator.SetBlackHolePosition(new Vector2(evt.newValue, _simulator.BlackHolePosition.y));
-        }
-
-        private void HandleSliderBhPosYChanged(ChangeEvent<float> evt)
-        {
-            if (_simulator == null) return;
-            _simulator.SetBlackHolePosition(new Vector2(_simulator.BlackHolePosition.x, evt.newValue));
-        }
-
         private void HandleCenterBlackHoleClicked() => _simulator?.CenterBlackHole();
 
         private void HandleToggleGrid(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.ShowGrid = evt.newValue; }
         private void HandleToggleOccupied(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.ShowOccupiedCells = evt.newValue; }
         private void HandleToggleCollisions(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.HighlightCollisions = evt.newValue; }
         private void HandleToggleNeighbors(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.ShowSelectedNeighbors = evt.newValue; }
-        private void HandleToggleBhGizmos(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.ShowBlackHoleGizmos = evt.newValue; }
 
         private void HandlePauseClicked()
         {
@@ -661,12 +532,6 @@ namespace ParticleSim.UI
             _simulator?.SetParticleCount(count);
         }
 
-        private void SetCellMultiplierPreset(float mult)
-        {
-            _sliderCellMult?.SetValueWithoutNotify(mult);
-            _simulator?.SetCellRadiusMultiplier(mult);
-        }
-
         private void HandleCount100() => SetCountPreset(100);
         private void HandleCount500() => SetCountPreset(500);
         private void HandleCount1000() => SetCountPreset(1000);
@@ -674,8 +539,8 @@ namespace ParticleSim.UI
         private void HandleCount10000() => SetCountPreset(10000);
         private void HandleCount20000() => SetCountPreset(20000);
 
-        private void HandleCell2r() => SetCellMultiplierPreset(2f);
-        private void HandleCell3r() => SetCellMultiplierPreset(3f);
-        private void HandleCell4r() => SetCellMultiplierPreset(4f);
+        private void HandleCell2r() => _simulator?.SetCellRadiusMultiplier(2f);
+        private void HandleCell3r() => _simulator?.SetCellRadiusMultiplier(3f);
+        private void HandleCell4r() => _simulator?.SetCellRadiusMultiplier(4f);
     }
 }
