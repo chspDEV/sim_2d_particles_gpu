@@ -24,7 +24,7 @@ O simulador foi desenvolvido em **Unity 6 (6000.3.11f1)** com **URP**, **UI Tool
 **Justificativa do formato CSR:** A representação CSR elimina alocações dinâmicas por partícula, garante acesso contíguo em memória, reduz o consumo de VRAM e facilita a transferência direta para `StructuredBuffer` na GPU.
 
 ## 5. Metodologia Experimental
-Todos os cenários foram executados pelo `BenchmarkRunner` com **5 repetições por cenário** (exceto Força Bruta para $N=20.000$ com 1 amostra), validando 100% dos resultados contra Força Bruta até $N=5.000$. Os dados completos estão em [`benchmark_blackhole_20261207_162443.csv`](benchmark_blackhole_20261207_162443.csv).
+Todos os cenários foram executados pelo `BenchmarkRunner` em **3 baterias completas** com **5 repetições por cenário** (exceto Força Bruta para $N=20.000$ com 1 amostra por bateria), validando 100% dos resultados contra Força Bruta até $N=5.000$. Os dados consolidados provêm de `benchmark_blackhole_20261207_171524.csv`, `benchmark_blackhole_20261207_171846.csv` e `benchmark_blackhole_20261207_172030.csv`.
 
 ## 6. Resultados
 
@@ -32,37 +32,39 @@ Todos os cenários foram executados pelo `BenchmarkRunner` com **5 repetições 
 
 | Distribuição | Planetas ($N$) | Máx/Célula | Candidatos | Força Bruta (ms) | Grid CPU (ms) | Grid + GPU (ms) | Shader GPU (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Uniforme | 100 | 1 | 8 | 0,042 | 0,024 | 0,344 | 0,018 |
-| Uniforme | 1.000 | 2 | 993 | 4,260 | 0,184 | 0,431 | 0,008 |
-| Uniforme | 5.000 | 4 | 23.191 | 105,120 | 1,623 | 1,662 | 0,017 |
-| Uniforme | 10.000 | 6 | 91.718 | 423,664 | 4,739 | 8,801 | 0,028 |
-| Uniforme | 20.000 | 12 | 365.896 | 1.738,188 | 15,121 | 35,206 | 0,035 |
-| Buraco Negro | 100 | 3 | 496 | 0,047 | 0,039 | 9,527 | 0,035 |
-| Buraco Negro | 1.000 | 14 | 22.188 | 4,400 | 0,817 | 1,759 | 0,026 |
-| Buraco Negro | 5.000 | 38 | 322.975 | 108,115 | 8,410 | 9,839 | 0,059 |
-| Buraco Negro | 10.000 | 77 | 1.040.498 | 451,110 | 25,878 | 50,545 | 0,039 |
-| Buraco Negro | 20.000 | 172 | 3.402.130 | 1.792,547 | 80,546 | 95,428 | 0,037 |
+| Uniforme | 100 | 1 | 8 | 0,040 | 0,019 | 0,341 | 0,005 |
+| Uniforme | 500 | 2 | 224 | 1,047 | 0,072 | 0,420 | 0,004 |
+| Uniforme | 1.000 | 2 | 993 | 4,152 | 0,155 | 0,507 | 0,005 |
+| Uniforme | 5.000 | 4 | 23.191 | 103,350 | 1,457 | 1,639 | 0,008 |
+| Uniforme | 10.000 | 6 | 91.718 | 412,920 | 4,285 | 5,180 | 0,011 |
+| Uniforme | 20.000 | 12 | 365.896 | 1.674,696 | 13,802 | 17,864 | 0,018 |
+| Buraco Negro | 100 | 3 | 472 | 0,044 | 0,029 | 2,234 | 0,005 |
+| Buraco Negro | 500 | 8 | 7.019 | 1,144 | 0,304 | 0,962 | 0,005 |
+| Buraco Negro | 1.000 | 13 | 22.441 | 4,473 | 0,768 | 1,232 | 0,005 |
+| Buraco Negro | 5.000 | 43 | 324.029 | 115,223 | 8,220 | 8,492 | 0,017 |
+| Buraco Negro | 10.000 | 84 | 1.045.012 | 433,400 | 24,509 | 25,570 | 0,014 |
+| Buraco Negro | 20.000 | 135 | 3.371.164 | 1.706,642 | 74,327 | **59,657** | 0,014 |
 
 ### 6.2. Curva Progressiva de Colapso Gravitacional ($N = 5.000$, célula $2r$)
 
 | Estágio | Células Ocupadas | Máx/Célula | Candidatos | Grid CPU (ms) | Grid + GPU (ms) | CPU→GPU (ms) | GPU→CPU (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| T0 | 1.797 | 9 | 57.771 | 2,866 | 11,872 | 9,827 | 0,408 |
-| T25 | 916 | 33 | 192.455 | 5,981 | 13,999 | 9,550 | 2,045 |
-| T60 | 583 | 43 | 309.238 | 8,095 | 16,153 | 9,784 | 3,562 |
-| T110 | 530 | 42 | 338.273 | 8,834 | 26,114 | 19,127 | 4,063 |
-| T170 | 517 | 39 | 344.252 | 8,814 | 26,367 | 19,517 | 3,921 |
+| T0 | 1.808 | 10 | 57.574 | 2,557 | 5,249 | 0,027 | 3,850 |
+| T25 | 920 | 31 | 190.614 | 5,326 | 7,322 | 0,075 | 5,138 |
+| T60 | 581 | 38 | 307.045 | 7,554 | 10,950 | 0,113 | 8,304 |
+| T110 | 531 | 40 | 339.468 | 8,411 | 12,837 | 0,123 | 10,046 |
+| T170 | 522 | 40 | 343.182 | 8,283 | 9,535 | 0,144 | 6,727 |
 
 ### 6.3. Impacto da Largura da Célula ($N = 5.000$)
 
-- **Uniforme:** `2r` (23.191 candidatos, 1,64 ms CPU) → `3r` (52.210 candidatos, 2,40 ms CPU) → `4r` (91.727 candidatos, 3,01 ms CPU).
-- **Buraco Negro:** `2r` (322.975 candidatos, 8,32 ms CPU) → `3r` (703.910 candidatos, 14,46 ms CPU) → `4r` (1.205.698 candidatos, 21,76 ms CPU).
+- **Uniforme:** `2r` (23.191 candidatos, 1,54 ms CPU) → `3r` (52.210 candidatos, 2,12 ms CPU) → `4r` (91.727 candidatos, 2,72 ms CPU).
+- **Buraco Negro:** `2r` (324.029 candidatos, 7,96 ms CPU) → `3r` (711.292 candidatos, 13,69 ms CPU) → `4r` (1.214.410 candidatos, 20,37 ms CPU).
 
 ## 7. Discussão
 Os experimentos confirmam integralmente a hipótese:
-1. **Degradação por Aglomeração:** Para $N = 20.000$, o cenário de Buraco Negro aumentou os pares candidatos em **9,3×** (de 365 mil para 3,40 milhões) e elevou o máximo por célula de 12 para 172, multiplicando o tempo da *Uniform Grid* CPU por **5,3×** (15,12 ms para 80,55 ms).
-2. **Gargalo CPU–GPU:** O *Compute Shader* manteve execução entre **0,008 ms e 0,059 ms** em todos os cenários. Contudo, a transferência síncrona (`SetData` + `GetData`) consumiu até **72,6 ms** (para 3,4M de flags em $N=20.000$), tornando a abordagem híbrida mais lenta que a *Uniform Grid* pura na CPU quando a lista de vizinhos cresce demais.
-3. **Largura de Célula:** Células maiores que $2r$ não trouxeram ganho na construção da grade (~0,20 ms constante) e multiplicaram os falsos candidatos em até 3,7×.
+1. **Degradação por Aglomeração:** Para $N = 20.000$, o cenário de Buraco Negro aumentou os pares candidatos em **9,2×** (de 365 mil para 3,37 milhões) e elevou o máximo por célula de 12 para 135, multiplicando o tempo da *Uniform Grid* CPU por **5,4×** (13,80 ms para 74,33 ms).
+2. **Ponto de Virada GPU vs. CPU:** O *Compute Shader* manteve execução entre **0,004 ms e 0,018 ms** em todos os cenários. Em $N=20.000$ sob colapso gravitacional (3,37M de pares), a **GPU (59,66 ms) superou a CPU (74,33 ms)** mesmo pagando o custo de leitura síncrona `GetData`.
+3. **Largura de Célula:** Células maiores que $2r$ não trouxeram ganho na construção da grade (~0,20 ms constante) e multiplicaram os falsos candidatos em até 3,9×.
 
 ## 8. Conclusão
 A *Uniform Grid* supera drasticamente a Força Bruta (redução de até 115× no tempo para 20.000 partículas uniformes), mas perde eficiência sob aglomeração gravitacional intensa. O uso de *Compute Shaders* demonstra altíssima capacidade paralela (~0,037 ms para 3,4 milhões de pares), porém o custo de transferência CPU–GPU limita o ganho líquido em arquiteturas híbridas onde a grade e a resolução física permanecem na CPU.

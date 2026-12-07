@@ -27,17 +27,17 @@ Simulador bidimensional interativo desenvolvido em **Unity 6 (6000.3.11f1)** com
 
 ---
 
-## Resultados Experimentais (Resumo)
+## Resultados Experimentais (Resumo — Média de 3 Execuções)
 
-Dados extraídos de [`Docs/benchmark_blackhole_20261207_162443.csv`](Docs/benchmark_blackhole_20261207_162443.csv):
+Dados consolidados dos arquivos CSV em `Docs/benchmark_blackhole_20261207_17*.csv`:
 
 | Cenário ($N = 20.000$, célula $2r$) | Máx. por Célula | Pares Candidatos | Força Bruta CPU | Uniform Grid CPU | Uniform Grid + GPU |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Uniforme** | 12 | 365.896 | 1.738,19 ms | 15,12 ms | 35,21 ms |
-| **Colapso Buraco Negro** | 172 | 3.402.130 | 1.792,55 ms | 80,55 ms | 95,43 ms |
+| **Uniforme** | 12 | 365.896 | 1.674,70 ms | 13,80 ms | 17,86 ms |
+| **Colapso Buraco Negro** | 135 | 3.371.164 | 1.706,64 ms | 74,33 ms | **59,66 ms** |
 
-- O **Compute Shader** executou em **~0,035 ms** mesmo com **3,4 milhões de pares candidatos**, comprovando o paralelismo massivo da GPU.
-- O gargalo da abordagem híbrida CPU–GPU foi a **transferência de dados (`SetData` + `GetData`)** e a **construção da lista CSR na CPU**, superando o tempo do próprio shader.
+- O **Compute Shader** executou em **0,014 ms** mesmo com **3,37 milhões de pares candidatos**, fazendo a **GPU superar a CPU** no cenário de colapso em $N = 20.000$.
+- O principal gargalo da abordagem híbrida CPU–GPU é a **transferência de dados (`SetData` + `GetData`)** e a **construção da lista CSR na CPU**.
 
 ---
 
