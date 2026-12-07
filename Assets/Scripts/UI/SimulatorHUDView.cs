@@ -70,6 +70,8 @@ namespace ParticleSim.UI
         private SliderInt _sliderCount;
         private Slider _sliderBhGravity;
         private Slider _sliderBhSpin;
+        private Slider _sliderBhPullRadius;
+        private Slider _sliderSimSpeed;
 
         private Toggle _toggleBhActive;
         private Toggle _toggleBhPlaceMode;
@@ -176,6 +178,8 @@ namespace ParticleSim.UI
             _sliderCount = root.Q<SliderInt>("SliderCount");
             _sliderBhGravity = root.Q<Slider>("SliderBhGravity");
             _sliderBhSpin = root.Q<Slider>("SliderBhSpin");
+            _sliderBhPullRadius = root.Q<Slider>("SliderBhPullRadius");
+            _sliderSimSpeed = root.Q<Slider>("SliderSimSpeed");
 
             _toggleBhActive = root.Q<Toggle>("ToggleBhActive");
             _toggleBhPlaceMode = root.Q<Toggle>("ToggleBhPlaceMode");
@@ -233,6 +237,8 @@ namespace ParticleSim.UI
                 _toggleBhPlaceMode?.SetValueWithoutNotify(_simulator.PlaceBlackHoleWithLeftClick);
                 _sliderBhGravity?.SetValueWithoutNotify(_simulator.BlackHoleGravity);
                 _sliderBhSpin?.SetValueWithoutNotify(_simulator.OrbitalSpinStrength);
+                _sliderBhPullRadius?.SetValueWithoutNotify(_simulator.BlackHolePullRadius);
+                _sliderSimSpeed?.SetValueWithoutNotify(_simulator.SimulationSpeed);
             }
 
             if (_renderer != null)
@@ -275,6 +281,8 @@ namespace ParticleSim.UI
             _toggleBhPlaceMode?.RegisterValueChangedCallback(HandleToggleBhPlaceMode);
             _sliderBhGravity?.RegisterValueChangedCallback(HandleSliderBhGravityChanged);
             _sliderBhSpin?.RegisterValueChangedCallback(HandleSliderBhSpinChanged);
+            _sliderBhPullRadius?.RegisterValueChangedCallback(HandleSliderBhPullRadiusChanged);
+            _sliderSimSpeed?.RegisterValueChangedCallback(HandleSliderSimSpeedChanged);
 
             _toggleGrid?.RegisterValueChangedCallback(HandleToggleGrid);
             _toggleOccupied?.RegisterValueChangedCallback(HandleToggleOccupied);
@@ -329,6 +337,8 @@ namespace ParticleSim.UI
             _toggleBhPlaceMode?.UnregisterValueChangedCallback(HandleToggleBhPlaceMode);
             _sliderBhGravity?.UnregisterValueChangedCallback(HandleSliderBhGravityChanged);
             _sliderBhSpin?.UnregisterValueChangedCallback(HandleSliderBhSpinChanged);
+            _sliderBhPullRadius?.UnregisterValueChangedCallback(HandleSliderBhPullRadiusChanged);
+            _sliderSimSpeed?.UnregisterValueChangedCallback(HandleSliderSimSpeedChanged);
 
             _toggleGrid?.UnregisterValueChangedCallback(HandleToggleGrid);
             _toggleOccupied?.UnregisterValueChangedCallback(HandleToggleOccupied);
@@ -459,6 +469,8 @@ namespace ParticleSim.UI
         private void HandleToggleBhPlaceMode(ChangeEvent<bool> evt) => _simulator?.SetPlaceBlackHoleWithLeftClick(evt.newValue);
         private void HandleSliderBhGravityChanged(ChangeEvent<float> evt) => _simulator?.SetBlackHoleGravity(evt.newValue);
         private void HandleSliderBhSpinChanged(ChangeEvent<float> evt) => _simulator?.SetOrbitalSpinStrength(evt.newValue);
+        private void HandleSliderBhPullRadiusChanged(ChangeEvent<float> evt) => _simulator?.SetBlackHolePullRadius(evt.newValue);
+        private void HandleSliderSimSpeedChanged(ChangeEvent<float> evt) => _simulator?.SetSimulationSpeed(evt.newValue);
         private void HandleCenterBlackHoleClicked() => _simulator?.CenterBlackHole();
 
         private void HandleToggleGrid(ChangeEvent<bool> evt) { if (_renderer != null) _renderer.ShowGrid = evt.newValue; }

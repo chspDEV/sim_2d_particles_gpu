@@ -37,6 +37,7 @@
                     <ui:Toggle name="ToggleBhPlaceMode" text="Mover com Clique Esquerdo" value="false" class="toggle-item" focusable="true" />
                     <ui:Slider name="SliderBhGravity" label="Gravidade" low-value="0" high-value="150" value="32" show-input-field="true" class="slider-control" focusable="true" />
                     <ui:Slider name="SliderBhSpin" label="Vel. Orbital" low-value="0" high-value="25" value="6.5" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhPullRadius" label="Raio Atração" low-value="2" high-value="55" value="28" show-input-field="true" class="slider-control" focusable="true" />
                     <ui:Button name="BtnBhCenter" text="Centralizar (0, 0)" class="action-btn" focusable="true" />
                 </ui:VisualElement>
 
@@ -48,6 +49,7 @@
             </ui:ScrollView>
 
             <ui:VisualElement class="divider" />
+            <ui:Slider name="SliderSimSpeed" label="Vel. Simulação" low-value="0.1" high-value="3" value="1" show-input-field="true" class="slider-control" focusable="true" />
             <ui:VisualElement class="row">
                 <ui:Button name="BtnPause" text="Pausar" class="action-btn" focusable="true" />
                 <ui:Button name="BtnReset" text="Reiniciar" class="action-btn" focusable="true" />
