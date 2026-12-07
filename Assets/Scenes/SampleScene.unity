@@ -166,8 +166,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticleSim.ParticleRenderer2D
   _simulator: {fileID: 258103762}
-  _planetTexture: {fileID: 2800000, guid: 7a4235435161bffa481e44a0930457b3, type: 3}
-  _blackHoleTexture: {fileID: 2800000, guid: 136284c376fc6bf5eb74190e6436c26b, type: 3}
+  _planetTextures:
+  - {fileID: 2800000, guid: 7a4235435161bffa481e44a0930457b3, type: 3}
+  - {fileID: 2800000, guid: ced2ea6929ac291e5af57fccacab21d5, type: 3}
+  - {fileID: 2800000, guid: 9cd343ab746b58dc5a0dbfbba39e7f37, type: 3}
+  - {fileID: 2800000, guid: 8f84638673cf1e886bd6cfdea07fe812, type: 3}
+  - {fileID: 2800000, guid: b4a052bfc5152ac73a21d32794d8d542, type: 3}
+  - {fileID: 2800000, guid: bdca9f7f9cb2fb9979a9d830aa8627bc, type: 3}
+  - {fileID: 2800000, guid: b6a97d1fbf6065194a9666efaf97906a, type: 3}
+  - {fileID: 2800000, guid: 29ba04befd9000ac2b276e70ddd1dcae, type: 3}
+  _blackHoleTextures:
+  - {fileID: 2800000, guid: 05e9491297912624e96d63776f30814b, type: 3}
+  - {fileID: 2800000, guid: b3d6bf13ca3100364bbb342a97b1036d, type: 3}
+  - {fileID: 2800000, guid: 136284c376fc6bf5eb74190e6436c26b, type: 3}
+  - {fileID: 2800000, guid: c12a82bc9e18c0221ac98c84de0fb2d9, type: 3}
+  - {fileID: 2800000, guid: 6199d93154158d55b80ebf951cfd59b9, type: 3}
+  - {fileID: 2800000, guid: c80bf3467379af3fbbec3857ddc7dd04, type: 3}
   _instancedShader: {fileID: 4800000, guid: 9ef2fb0c021a94b09b2242b1bbbba70f, type: 3}
   _showGrid: 1
   _showOccupiedCells: 1

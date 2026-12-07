@@ -502,7 +502,8 @@ namespace ParticleSim
                         velocity = initialVel,
                         radius = _particleRadius,
                         mass = 1f,
-                        planetPaletteIndex = i & 3
+                        planetPaletteIndex = rng.Next(0, 1024),
+                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
                     };
                 }
             }
@@ -532,7 +533,8 @@ namespace ParticleSim
                         velocity = new Vector2(Mathf.Cos((float)vAngle), Mathf.Sin((float)vAngle)) * _baseSpeed,
                         radius = _particleRadius,
                         mass = 1f,
-                        planetPaletteIndex = i & 3
+                        planetPaletteIndex = rng.Next(0, 1024),
+                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
                     };
                 }
             }
@@ -551,7 +553,8 @@ namespace ParticleSim
                         velocity = new Vector2(Mathf.Cos((float)vAngle), Mathf.Sin((float)vAngle)) * (_baseSpeed * 0.35f),
                         radius = _particleRadius,
                         mass = 1f,
-                        planetPaletteIndex = i & 3
+                        planetPaletteIndex = rng.Next(0, 1024),
+                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
                     };
                 }
             }

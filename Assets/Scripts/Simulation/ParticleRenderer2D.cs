@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -11,11 +12,11 @@ namespace ParticleSim
         [Tooltip("Referência ao simulador 2D de planetas e buraco negro.")]
         [SerializeField] private ParticleSimulator2D _simulator;
 
-        [Tooltip("Textura opcional do Planeta. Se vazia, utiliza um placeholder esférico procedural.")]
-        [SerializeField] private Texture2D _planetTexture;
+        [Tooltip("Array de texturas para aleatorizar os planetas. Se vazio, utiliza placeholder procedural.")]
+        [SerializeField] private Texture2D[] _planetTextures;
 
-        [Tooltip("Textura opcional do Buraco Negro. Se vazia, utiliza um disco de acreção procedural.")]
-        [SerializeField] private Texture2D _blackHoleTexture;
+        [Tooltip("Array de texturas para aleatorizar o Buraco Negro. Se vazio, utiliza placeholder procedural.")]
+        [SerializeField] private Texture2D[] _blackHoleTextures;
 
         [Tooltip("Shader instanciado compatível com URP para desenhar os planetas e o buraco negro.")]
         [SerializeField] private Shader _instancedShader;
@@ -44,18 +45,19 @@ namespace ParticleSim
 
         private static readonly Vector4[] PlanetPalette =
         {
-            new Vector4(0.52f, 0.76f, 0.98f, 1f),
-            new Vector4(0.94f, 0.78f, 0.52f, 1f),
-            new Vector4(0.58f, 0.90f, 0.86f, 1f),
-            new Vector4(0.76f, 0.68f, 0.95f, 1f)
+            new Vector4(0.88f, 0.92f, 1.00f, 1f),
+            new Vector4(1.00f, 0.92f, 0.82f, 1f),
+            new Vector4(0.84f, 0.96f, 0.94f, 1f),
+            new Vector4(0.92f, 0.86f, 1.00f, 1f)
         };
 
         private Mesh _quadMesh;
         private Texture2D _generatedPlanetTexture;
         private Texture2D _generatedBlackHoleTexture;
-        private Material _planetMaterial;
+        private readonly List<Material> _planetMaterials = new List<Material>();
         private Material _blackHoleMaterial;
         private Material _lineMaterial;
+        private int _activeBlackHoleTextureIndex;
 
         private readonly Matrix4x4[] _matricesBatch = new Matrix4x4[BatchSize];
         private readonly Vector4[] _colorsBatch = new Vector4[BatchSize];
@@ -87,16 +89,6 @@ namespace ParticleSim
             {
                 TryGetComponent(out _simulator);
             }
-
-            if (_planetMaterial != null)
-            {
-                _planetMaterial.SetTexture("_MainTex", _planetTexture != null ? _planetTexture : _generatedPlanetTexture);
-            }
-
-            if (_blackHoleMaterial != null)
-            {
-                _blackHoleMaterial.SetTexture("_MainTex", _blackHoleTexture != null ? _blackHoleTexture : _generatedBlackHoleTexture);
-            }
         }
 
         private void Awake()
@@ -116,11 +108,9 @@ namespace ParticleSim
             Shader shader = _instancedShader != null ? _instancedShader : Shader.Find("ParticleSim/ParticleInstanced");
             if (shader != null)
             {
-                _planetMaterial = new Material(shader) { enableInstancing = true };
-                _planetMaterial.SetTexture("_MainTex", _planetTexture != null ? _planetTexture : _generatedPlanetTexture);
-
+                RebuildPlanetMaterials(shader);
                 _blackHoleMaterial = new Material(shader) { enableInstancing = true };
-                _blackHoleMaterial.SetTexture("_MainTex", _blackHoleTexture != null ? _blackHoleTexture : _generatedBlackHoleTexture);
+                SelectRandomBlackHoleTexture();
             }
 
             Shader lineShader = Shader.Find("Hidden/Internal-Colored");
@@ -137,6 +127,50 @@ namespace ParticleSim
             }
         }
 
+        public void SelectRandomBlackHoleTexture()
+        {
+            if (_blackHoleMaterial == null)
+            {
+                return;
+            }
+
+            if (_blackHoleTextures != null && _blackHoleTextures.Length > 0)
+            {
+                _activeBlackHoleTextureIndex = Random.Range(0, _blackHoleTextures.Length);
+                Texture2D tex = _blackHoleTextures[_activeBlackHoleTextureIndex];
+                _blackHoleMaterial.SetTexture("_MainTex", tex != null ? tex : _generatedBlackHoleTexture);
+            }
+            else
+            {
+                _blackHoleMaterial.SetTexture("_MainTex", _generatedBlackHoleTexture);
+            }
+        }
+
+        private void RebuildPlanetMaterials(Shader shader)
+        {
+            for (int i = 0; i < _planetMaterials.Count; i++)
+            {
+                if (_planetMaterials[i] != null) Destroy(_planetMaterials[i]);
+            }
+            _planetMaterials.Clear();
+
+            if (_planetTextures != null && _planetTextures.Length > 0)
+            {
+                for (int i = 0; i < _planetTextures.Length; i++)
+                {
+                    Material mat = new Material(shader) { enableInstancing = true };
+                    mat.SetTexture("_MainTex", _planetTextures[i] != null ? _planetTextures[i] : _generatedPlanetTexture);
+                    _planetMaterials.Add(mat);
+                }
+            }
+            else
+            {
+                Material mat = new Material(shader) { enableInstancing = true };
+                mat.SetTexture("_MainTex", _generatedPlanetTexture);
+                _planetMaterials.Add(mat);
+            }
+        }
+
         private void OnEnable()
         {
             RenderPipelineManager.endCameraRendering += HandleEndCameraRendering;
@@ -150,7 +184,11 @@ namespace ParticleSim
         private void OnDestroy()
         {
             if (_quadMesh != null) Destroy(_quadMesh);
-            if (_planetMaterial != null) Destroy(_planetMaterial);
+            for (int i = 0; i < _planetMaterials.Count; i++)
+            {
+                if (_planetMaterials[i] != null) Destroy(_planetMaterials[i]);
+            }
+            _planetMaterials.Clear();
             if (_blackHoleMaterial != null) Destroy(_blackHoleMaterial);
             if (_lineMaterial != null) Destroy(_lineMaterial);
             if (_generatedPlanetTexture != null) Destroy(_generatedPlanetTexture);
@@ -159,7 +197,7 @@ namespace ParticleSim
 
         private void LateUpdate()
         {
-            if (_simulator == null || _planetMaterial == null || _quadMesh == null)
+            if (_simulator == null || _planetMaterials.Count == 0 || _quadMesh == null)
             {
                 return;
             }
@@ -180,43 +218,54 @@ namespace ParticleSim
             int count = Mathf.Min(_simulator.ParticleCount, particles.Length);
             bool[] colliding = _simulator.Engine.ParticleCollidingFlags;
             int selected = _simulator.SelectedParticleIndex;
-            float diameter = _simulator.ParticleRadius * 2f;
-            Vector3 scale = new Vector3(diameter, diameter, 1f);
+            float baseDiameter = _simulator.ParticleRadius * 2f;
+            int matCount = _planetMaterials.Count;
 
-            int batchCount = 0;
-
-            for (int i = 0; i < count; i++)
+            for (int m = 0; m < matCount; m++)
             {
-                Vector3 pos = new Vector3(particles[i].position.x, particles[i].position.y, 0f);
-                _matricesBatch[batchCount] = Matrix4x4.TRS(pos, Quaternion.identity, scale);
+                Material mat = _planetMaterials[m];
+                int batchCount = 0;
 
-                if (i == selected)
+                for (int i = 0; i < count; i++)
                 {
-                    _colorsBatch[batchCount] = new Vector4(1f, 0.92f, 0.22f, 1f);
-                }
-                else if (_highlightCollisions && i < colliding.Length && colliding[i])
-                {
-                    _colorsBatch[batchCount] = new Vector4(1f, 0.34f, 0.28f, 1f);
-                }
-                else
-                {
-                    _colorsBatch[batchCount] = PlanetPalette[particles[i].planetPaletteIndex & 3];
+                    if ((particles[i].planetPaletteIndex % matCount) != m)
+                    {
+                        continue;
+                    }
+
+                    float vScale = particles[i].visualScale > 0.01f ? particles[i].visualScale : 1f;
+                    float d = baseDiameter * vScale;
+                    Vector3 pos = new Vector3(particles[i].position.x, particles[i].position.y, 0f);
+                    _matricesBatch[batchCount] = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(d, d, 1f));
+
+                    if (i == selected)
+                    {
+                        _colorsBatch[batchCount] = new Vector4(1f, 0.92f, 0.22f, 1f);
+                    }
+                    else if (_highlightCollisions && i < colliding.Length && colliding[i])
+                    {
+                        _colorsBatch[batchCount] = new Vector4(1f, 0.34f, 0.28f, 1f);
+                    }
+                    else
+                    {
+                        _colorsBatch[batchCount] = PlanetPalette[particles[i].planetPaletteIndex & 3];
+                    }
+
+                    batchCount++;
+
+                    if (batchCount == BatchSize)
+                    {
+                        _planetPropertyBlock.SetVectorArray("_Color", _colorsBatch);
+                        Graphics.DrawMeshInstanced(_quadMesh, 0, mat, _matricesBatch, batchCount, _planetPropertyBlock);
+                        batchCount = 0;
+                    }
                 }
 
-                batchCount++;
-
-                if (batchCount == BatchSize)
+                if (batchCount > 0)
                 {
                     _planetPropertyBlock.SetVectorArray("_Color", _colorsBatch);
-                    Graphics.DrawMeshInstanced(_quadMesh, 0, _planetMaterial, _matricesBatch, batchCount, _planetPropertyBlock);
-                    batchCount = 0;
+                    Graphics.DrawMeshInstanced(_quadMesh, 0, mat, _matricesBatch, batchCount, _planetPropertyBlock);
                 }
-            }
-
-            if (batchCount > 0)
-            {
-                _planetPropertyBlock.SetVectorArray("_Color", _colorsBatch);
-                Graphics.DrawMeshInstanced(_quadMesh, 0, _planetMaterial, _matricesBatch, batchCount, _planetPropertyBlock);
             }
         }
 

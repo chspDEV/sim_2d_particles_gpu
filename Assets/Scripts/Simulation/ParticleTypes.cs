@@ -36,6 +36,7 @@ namespace ParticleSim
         public float radius;
         public float mass;
         public int planetPaletteIndex;
+        public float visualScale;
     }
 
     [Serializable]
