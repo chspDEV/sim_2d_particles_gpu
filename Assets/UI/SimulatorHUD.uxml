@@ -43,7 +43,6 @@
                     <ui:Label name="TitleBlackHole" text="BURACO NEGRO" class="section-label-accent" />
                     <ui:Toggle name="ToggleBhActive" text="Gravidade Ativa" value="true" class="toggle-item" focusable="true" />
                     <ui:Toggle name="ToggleBhPlaceMode" text="Mover com Clique Esquerdo" value="false" class="toggle-item" focusable="true" />
-                    <ui:Label name="LblBhPlaceHint" text="Dica: Clique direito ou arraste na tela para posicionar o Buraco Negro" class="hint-label" />
                     <ui:Slider name="SliderBhGravity" label="Força Gravitacional" low-value="0" high-value="150" value="32" show-input-field="true" class="slider-control" focusable="true" />
                     <ui:Slider name="SliderBhSpin" label="Velocidade Orbital" low-value="0" high-value="25" value="6.5" show-input-field="true" class="slider-control" focusable="true" />
                     <ui:Slider name="SliderBhDamping" label="Decaimento Orbital" low-value="0" high-value="3" value="0.35" show-input-field="true" class="slider-control" focusable="true" />
@@ -167,14 +166,17 @@
             </ui:VisualElement>
 
             <ui:VisualElement class="divider" />
-            <ui:Label name="LblSelection" text="Clique em um planeta para inspecionar" class="status-label" />
+            <ui:Label name="LblSelection" text="" class="status-label" />
         </ui:VisualElement>
 
         <ui:VisualElement name="BenchmarkModal" class="modal-overlay" picking-mode="Position">
             <ui:VisualElement class="modal-box">
                 <ui:VisualElement class="panel-header">
                     <ui:Label name="TitleBenchmarkModal" text="RESULTADOS DO BENCHMARK" class="title-text" />
-                    <ui:Button name="BtnCloseModal" text="X" class="lang-btn" focusable="true" />
+                    <ui:VisualElement class="row">
+                        <ui:Button name="BtnOpenBenchmarkFolder" text="Abrir Pasta do CSV" class="action-btn" focusable="true" />
+                        <ui:Button name="BtnCloseModal" text="X" class="lang-btn" focusable="true" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:ScrollView name="BenchmarkScroll" class="modal-scroll">
                     <ui:Label name="LblBenchmarkSummary" text="" class="mono-text" />

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -21,8 +22,6 @@ namespace ParticleSim.UI
 
         [Tooltip("Executor automático da bateria de benchmarks.")]
         [SerializeField] private BenchmarkRunner _benchmarkRunner;
-
-        private const string SelectionHintText = "Clique esquerdo em um planeta para inspecionar";
 
         private static readonly List<string> ModeChoices = new List<string>
         {
@@ -98,6 +97,7 @@ namespace ParticleSim.UI
         private Button _btnPause;
         private Button _btnReset;
         private Button _btnBenchmark;
+        private Button _btnOpenBenchmarkFolder;
         private Button _btnCloseModal;
         private ProgressBar _benchmarkProgress;
 
@@ -113,6 +113,7 @@ namespace ParticleSim.UI
         private Button _btnCell4r;
 
         private int _hoveredPanelCount;
+        private string _lastBenchmarkFolderPath;
 
         private void Reset()
         {
@@ -217,6 +218,7 @@ namespace ParticleSim.UI
             _btnPause = root.Q<Button>("BtnPause");
             _btnReset = root.Q<Button>("BtnReset");
             _btnBenchmark = root.Q<Button>("BtnBenchmark");
+            _btnOpenBenchmarkFolder = root.Q<Button>("BtnOpenBenchmarkFolder");
             _btnCloseModal = root.Q<Button>("BtnCloseModal");
             _benchmarkProgress = root.Q<ProgressBar>("BenchmarkProgress");
 
@@ -250,7 +252,8 @@ namespace ParticleSim.UI
 
             if (_lblSelection != null)
             {
-                _lblSelection.text = SelectionHintText;
+                _lblSelection.text = string.Empty;
+                _lblSelection.style.display = DisplayStyle.None;
             }
 
             if (_simulator != null)
@@ -351,6 +354,7 @@ namespace ParticleSim.UI
             if (_btnPause != null) _btnPause.clicked += HandlePauseClicked;
             if (_btnReset != null) _btnReset.clicked += HandleResetClicked;
             if (_btnBenchmark != null) _btnBenchmark.clicked += HandleBenchmarkClicked;
+            if (_btnOpenBenchmarkFolder != null) _btnOpenBenchmarkFolder.clicked += HandleOpenBenchmarkFolderClicked;
             if (_btnCloseModal != null) _btnCloseModal.clicked += HandleCloseModalClicked;
 
             if (_btnCount100 != null) _btnCount100.clicked += HandleCount100;
@@ -417,6 +421,7 @@ namespace ParticleSim.UI
             if (_btnPause != null) _btnPause.clicked -= HandlePauseClicked;
             if (_btnReset != null) _btnReset.clicked -= HandleResetClicked;
             if (_btnBenchmark != null) _btnBenchmark.clicked -= HandleBenchmarkClicked;
+            if (_btnOpenBenchmarkFolder != null) _btnOpenBenchmarkFolder.clicked -= HandleOpenBenchmarkFolderClicked;
             if (_btnCloseModal != null) _btnCloseModal.clicked -= HandleCloseModalClicked;
 
             if (_btnCount100 != null) _btnCount100.clicked -= HandleCount100;
@@ -506,13 +511,15 @@ namespace ParticleSim.UI
 
             if (index < 0 || index >= _simulator.ParticleCount)
             {
-                _lblSelection.text = SelectionHintText;
+                _lblSelection.text = string.Empty;
+                _lblSelection.style.display = DisplayStyle.None;
                 return;
             }
 
             ParticleData p = _simulator.Particles[index];
             int cell = _simulator.Engine.Grid.TotalCells > 0 ? _simulator.Engine.Grid.GetCellIndex(p.position) : -1;
             float distToHole = Vector2.Distance(p.position, _simulator.BlackHolePosition);
+            _lblSelection.style.display = DisplayStyle.Flex;
             _lblSelection.text = $"ID: #{p.id} | Célula: {cell} | r={p.radius:F2}\nPos: ({p.position.x:F2}, {p.position.y:F2}) | Vel: {p.velocity.magnitude:F2} | d(BN): {distToHole:F2}";
         }
 
@@ -617,11 +624,22 @@ namespace ParticleSim.UI
 
         private void HandleBenchmarkCompleted(List<BenchmarkRow> rows, string summary, string csvPath)
         {
+            _lastBenchmarkFolderPath = !string.IsNullOrEmpty(csvPath) ? Path.GetDirectoryName(csvPath) : null;
             if (_benchmarkProgress != null) _benchmarkProgress.style.display = DisplayStyle.None;
             if (_btnBenchmark != null) _btnBenchmark.SetEnabled(true);
-            if (_lblBenchmarkStatus != null) _lblBenchmarkStatus.text = $"Salvo em: {csvPath}";
+            if (_lblBenchmarkStatus != null) _lblBenchmarkStatus.text = string.Empty;
             if (_lblBenchmarkSummary != null) _lblBenchmarkSummary.text = summary;
             if (_benchmarkModal != null) _benchmarkModal.style.display = DisplayStyle.Flex;
+        }
+
+        private void HandleOpenBenchmarkFolderClicked()
+        {
+            if (string.IsNullOrEmpty(_lastBenchmarkFolderPath))
+            {
+                return;
+            }
+
+            Application.OpenURL("file://" + _lastBenchmarkFolderPath);
         }
 
         private void HandleCloseModalClicked()
