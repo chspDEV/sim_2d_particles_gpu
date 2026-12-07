@@ -752,17 +752,25 @@ namespace ParticleSim
             float load = Mathf.Clamp01(Mathf.Max(pairPressure, cellPressure)) * 100f;
             metrics.clusteringLoadPercent = load;
 
-            if (load >= 75f || metrics.maxParticlesInCell >= 200 || pairRatio >= 0.05f)
+            if (load >= 85f || metrics.maxParticlesInCell >= 220 || pairRatio >= 0.055f)
             {
                 metrics.gridRegime = GridRegimeState.Collapsed;
             }
-            else if (load >= 35f || metrics.maxParticlesInCell >= 50 || pairRatio >= 0.015f)
+            else if (load >= 60f || metrics.maxParticlesInCell >= 140 || pairRatio >= 0.035f)
+            {
+                metrics.gridRegime = GridRegimeState.Critical;
+            }
+            else if (load >= 35f || metrics.maxParticlesInCell >= 75 || pairRatio >= 0.015f)
             {
                 metrics.gridRegime = GridRegimeState.HighDensity;
             }
+            else if (load >= 15f || metrics.maxParticlesInCell >= 25 || pairRatio >= 0.005f)
+            {
+                metrics.gridRegime = GridRegimeState.Moderate;
+            }
             else
             {
-                metrics.gridRegime = GridRegimeState.Stable;
+                metrics.gridRegime = GridRegimeState.Dispersed;
             }
         }
 

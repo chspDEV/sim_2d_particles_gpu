@@ -395,19 +395,14 @@ namespace ParticleSim.UI
                     : DisplayStyle.None;
             }
 
-            string regimeLabel;
-            if (m.gridRegime == GridRegimeState.Collapsed)
+            string regimeLabel = m.gridRegime switch
             {
-                regimeLabel = "Colapso O(N²)";
-            }
-            else if (m.gridRegime == GridRegimeState.HighDensity)
-            {
-                regimeLabel = "Alta Densidade";
-            }
-            else
-            {
-                regimeLabel = "Estável";
-            }
+                GridRegimeState.Collapsed => "Colapso O(N²)",
+                GridRegimeState.Critical => "Crítico",
+                GridRegimeState.HighDensity => "Alta Densidade",
+                GridRegimeState.Moderate => "Moderado",
+                _ => "Disperso"
+            };
 
             float loadClamped = Mathf.Clamp(m.clusteringLoadPercent, 0f, 100f);
             if (_valCollapseLoad != null) _valCollapseLoad.text = $"{loadClamped:F1}% — {regimeLabel}";

@@ -20,9 +20,11 @@ namespace ParticleSim
 
     public enum GridRegimeState
     {
-        Stable = 0,
-        HighDensity = 1,
-        Collapsed = 2
+        Dispersed = 0,
+        Moderate = 1,
+        HighDensity = 2,
+        Critical = 3,
+        Collapsed = 4
     }
 
     [Serializable]
