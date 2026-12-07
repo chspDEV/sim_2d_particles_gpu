@@ -503,7 +503,7 @@ namespace ParticleSim
                         radius = _particleRadius,
                         mass = 1f,
                         planetPaletteIndex = rng.Next(0, 1024),
-                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
+                        visualScale = 1f
                     };
                 }
             }
@@ -534,7 +534,7 @@ namespace ParticleSim
                         radius = _particleRadius,
                         mass = 1f,
                         planetPaletteIndex = rng.Next(0, 1024),
-                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
+                        visualScale = 1f
                     };
                 }
             }
@@ -554,7 +554,7 @@ namespace ParticleSim
                         radius = _particleRadius,
                         mass = 1f,
                         planetPaletteIndex = rng.Next(0, 1024),
-                        visualScale = Mathf.Lerp(0.75f, 1.35f, (float)rng.NextDouble())
+                        visualScale = 1f
                     };
                 }
             }
