@@ -166,8 +166,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticleSim.ParticleRenderer2D
   _simulator: {fileID: 258103762}
-  _planetTexture: {fileID: 0}
-  _blackHoleTexture: {fileID: 0}
+  _planetTexture: {fileID: 2800000, guid: 7a4235435161bffa481e44a0930457b3, type: 3}
+  _blackHoleTexture: {fileID: 2800000, guid: 136284c376fc6bf5eb74190e6436c26b, type: 3}
   _instancedShader: {fileID: 4800000, guid: 9ef2fb0c021a94b09b2242b1bbbba70f, type: 3}
   _showGrid: 1
   _showOccupiedCells: 1
