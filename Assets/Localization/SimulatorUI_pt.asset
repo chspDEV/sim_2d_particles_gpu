@@ -1,0 +1,275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SimulatorUI_pt
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: b00d4b5301b01ef1cacfbdd677fae7d8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 897409024
+    m_Localized: CONTROLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926769152
+    m_Localized: "Modo de Colis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963456
+    m_Localized: "Distribui\xE7\xE3o Espacial"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963457
+    m_Localized: "Planetas em \xD3rbita"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963458
+    m_Localized: "Largura da C\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963459
+    m_Localized: Debug Visual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963460
+    m_Localized: Mostrar Grid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963461
+    m_Localized: "Mapa de Calor das C\xE9lulas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963462
+    m_Localized: "Destacar Colis\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963463
+    m_Localized: Vizinhos Selecionados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963464
+    m_Localized: Pausar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963465
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963466
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963467
+    m_Localized: Executar Benchmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963468
+    m_Localized: "ESTAT\xCDSTICAS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963469
+    m_Localized: Planetas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963470
+    m_Localized: Pares Candidatos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963471
+    m_Localized: "Colis\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963472
+    m_Localized: "Redu\xE7\xE3o de Pares"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963473
+    m_Localized: "Constru\xE7\xE3o Grid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963474
+    m_Localized: Lista Vizinhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963475
+    m_Localized: "CPU -> GPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963476
+    m_Localized: Compute Shader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963477
+    m_Localized: "GPU -> CPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963478
+    m_Localized: "Total Colis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963479
+    m_Localized: Frame Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963480
+    m_Localized: "C\xE9lulas Ocupadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963481
+    m_Localized: "M\xE1x. por C\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963488
+    m_Localized: Clique esquerdo em um planeta para inspecionar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963489
+    m_Localized: RESULTADOS DO BENCHMARK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963500
+    m_Localized: "For\xE7a Bruta (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963501
+    m_Localized: "Uniform Grid (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963502
+    m_Localized: Uniform Grid + GPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963503
+    m_Localized: Uniforme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963504
+    m_Localized: Sistemas Agrupados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963505
+    m_Localized: "\xD3rbita / Buraco Negro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963506
+    m_Localized: Esparsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963507
+    m_Localized: "Par\xE2metros dos Planetas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963508
+    m_Localized: Raio Planetas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963509
+    m_Localized: Veloc. Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963510
+    m_Localized: Elasticidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963511
+    m_Localized: BURACO NEGRO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963512
+    m_Localized: Gravidade Ativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963513
+    m_Localized: Mover com Clique Esquerdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963514
+    m_Localized: Clique direito ou arraste na tela para posicionar o Buraco Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963515
+    m_Localized: Gravidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963516
+    m_Localized: Vel. Orbital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963517
+    m_Localized: Decaimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963518
+    m_Localized: Horizonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963519
+    m_Localized: "Raio Atra\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963520
+    m_Localized: "Posi\xE7\xE3o X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963521
+    m_Localized: "Posi\xE7\xE3o Y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963522
+    m_Localized: Engolir e Respawnar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963523
+    m_Localized: "Centralizar (0, 0)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963524
+    m_Localized: Raios do Buraco Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963525
+    m_Localized: "CARGA DE AGLOMERA\xC7\xC3O DA GRADE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963526
+    m_Localized: "Posi\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963527
+    m_Localized: "Atra\xEDdos / No N\xFAcleo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963528
+    m_Localized: Planetas Engolidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963529
+    m_Localized: Regime da Grade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963530
+    m_Localized: "Est\xE1vel (Espalhado)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963531
+    m_Localized: Alta Densidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963532
+    m_Localized: "Colapso O(N\xB2)"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

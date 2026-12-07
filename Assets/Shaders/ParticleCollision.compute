@@ -1,0 +1,31 @@
+#pragma kernel CSMain
+
+StructuredBuffer<float2> _Positions;
+StructuredBuffer<int> _NeighborOffsets;
+StructuredBuffer<int> _NeighborIndices;
+RWStructuredBuffer<int> _CollisionFlags;
+
+int _ParticleCount;
+float _DiameterSq;
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    int i = (int)id.x;
+    if (i >= _ParticleCount)
+    {
+        return;
+    }
+
+    float2 posA = _Positions[i];
+    int start = _NeighborOffsets[i];
+    int end = _NeighborOffsets[i + 1];
+
+    for (int k = start; k < end; k++)
+    {
+        int j = _NeighborIndices[k];
+        float2 diff = posA - _Positions[j];
+        float distSq = dot(diff, diff);
+        _CollisionFlags[k] = (distSq <= _DiameterSq) ? 1 : 0;
+    }
+}

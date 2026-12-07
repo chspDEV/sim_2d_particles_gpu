@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-Assets-Shared
+  m_GUID: bae999518e896c5afad5ad2d9ee33053
+  m_SerializeEntries:
+  - m_GUID: b00d4b5301b01ef1cacfbdd677fae7d8
+    m_Address: Assets/Localization/SimulatorUI Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: b143796ce70510be8b0c1b299ae1ddd3, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e2d4cc51ac640c4f4bd212b3df685c65, type: 2}
+    - {fileID: 11400000, guid: 559b2c19ed627579e8d444c838451def, type: 2}
+    - {fileID: 11400000, guid: 9e7da3bce6fe3997688add2bc8e61ba3, type: 2}

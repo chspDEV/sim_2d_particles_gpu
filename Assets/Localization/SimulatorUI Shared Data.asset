@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: SimulatorUI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: SimulatorUI
+  m_TableCollectionNameGuidString: b00d4b5301b01ef1cacfbdd677fae7d8
+  m_Entries:
+  - m_Id: 897409024
+    m_Key: ui.title.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926769152
+    m_Key: ui.label.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963456
+    m_Key: ui.label.distribution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963457
+    m_Key: ui.label.particles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963458
+    m_Key: ui.label.cell_size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963459
+    m_Key: ui.label.debug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963460
+    m_Key: ui.toggle.grid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963461
+    m_Key: ui.toggle.occupied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963462
+    m_Key: ui.toggle.collisions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963463
+    m_Key: ui.toggle.neighbors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963464
+    m_Key: ui.btn.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963465
+    m_Key: ui.btn.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963466
+    m_Key: ui.btn.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963467
+    m_Key: ui.btn.benchmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963468
+    m_Key: ui.title.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963469
+    m_Key: ui.stat.particles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963470
+    m_Key: ui.stat.candidates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963471
+    m_Key: ui.stat.collisions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963472
+    m_Key: ui.stat.reduction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963473
+    m_Key: ui.stat.grid_build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963474
+    m_Key: ui.stat.neighbor_build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963475
+    m_Key: ui.stat.cpu_gpu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963476
+    m_Key: ui.stat.shader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963477
+    m_Key: ui.stat.gpu_cpu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963478
+    m_Key: ui.stat.total_collision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963479
+    m_Key: ui.stat.frame_time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963480
+    m_Key: ui.stat.occupied_cells
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963481
+    m_Key: ui.stat.max_cell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963488
+    m_Key: ui.hint.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963489
+    m_Key: ui.title.benchmark_modal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963500
+    m_Key: ui.mode.brute_force
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963501
+    m_Key: ui.mode.grid_cpu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963502
+    m_Key: ui.mode.grid_gpu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963503
+    m_Key: ui.dist.uniform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963504
+    m_Key: ui.dist.clustered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963505
+    m_Key: ui.dist.black_hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963506
+    m_Key: ui.dist.sparse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963507
+    m_Key: ui.label.planet_params
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963508
+    m_Key: ui.label.planet_radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963509
+    m_Key: ui.label.planet_speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963510
+    m_Key: ui.label.restitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963511
+    m_Key: ui.title.black_hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963512
+    m_Key: ui.toggle.bh_active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963513
+    m_Key: ui.toggle.bh_place_mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963514
+    m_Key: ui.hint.bh_place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963515
+    m_Key: ui.label.bh_gravity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963516
+    m_Key: ui.label.bh_spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963517
+    m_Key: ui.label.bh_damping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963518
+    m_Key: ui.label.bh_core_radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963519
+    m_Key: ui.label.bh_pull_radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963520
+    m_Key: ui.label.bh_pos_x
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963521
+    m_Key: ui.label.bh_pos_y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963522
+    m_Key: ui.toggle.bh_consume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963523
+    m_Key: ui.btn.bh_center
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963524
+    m_Key: ui.toggle.bh_gizmos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963525
+    m_Key: ui.stat.collapse_load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963526
+    m_Key: ui.stat.bh_pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963527
+    m_Key: ui.stat.bh_captured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963528
+    m_Key: ui.stat.bh_swallowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963529
+    m_Key: ui.stat.bh_state
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963530
+    m_Key: ui.state.stable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963531
+    m_Key: ui.state.critical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963532
+    m_Key: ui.state.collapsed
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 918620577008713951
+  references:
+    version: 2
+    RefIds:
+    - rid: 918620577008713951
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795705301646

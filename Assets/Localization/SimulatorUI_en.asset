@@ -1,0 +1,275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SimulatorUI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b00d4b5301b01ef1cacfbdd677fae7d8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 897409024
+    m_Localized: CONTROLS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926769152
+    m_Localized: Collision Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963456
+    m_Localized: Spatial Distribution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963457
+    m_Localized: Orbiting Planets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963458
+    m_Localized: Cell Width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963459
+    m_Localized: Visual Debug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963460
+    m_Localized: Show Grid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963461
+    m_Localized: Occupied Cells Heatmap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963462
+    m_Localized: Highlight Collisions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963463
+    m_Localized: Selected Neighbors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963464
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963465
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963466
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963467
+    m_Localized: Run Benchmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963468
+    m_Localized: STATISTICS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963469
+    m_Localized: Planets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963470
+    m_Localized: Candidate Pairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963471
+    m_Localized: Collisions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963472
+    m_Localized: Pair Reduction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963473
+    m_Localized: Grid Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963474
+    m_Localized: Neighbor Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963475
+    m_Localized: "CPU -> GPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963476
+    m_Localized: Compute Shader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963477
+    m_Localized: "GPU -> CPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963478
+    m_Localized: Total Collision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963479
+    m_Localized: Frame Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963480
+    m_Localized: Occupied Cells
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963481
+    m_Localized: Max in Cell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963488
+    m_Localized: Left-click a planet to inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963489
+    m_Localized: BENCHMARK RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963500
+    m_Localized: "Brute Force (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963501
+    m_Localized: "Uniform Grid (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963502
+    m_Localized: Uniform Grid + GPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963503
+    m_Localized: Uniform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963504
+    m_Localized: Clustered Systems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963505
+    m_Localized: Black Hole Orbit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963506
+    m_Localized: Sparse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963507
+    m_Localized: Planet Parameters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963508
+    m_Localized: Planet Radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963509
+    m_Localized: Base Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963510
+    m_Localized: Elasticity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963511
+    m_Localized: BLACK HOLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963512
+    m_Localized: Gravity Enabled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963513
+    m_Localized: Move with Left Click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963514
+    m_Localized: Right-click or drag on screen to position the Black Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963515
+    m_Localized: Gravity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963516
+    m_Localized: Orbital Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963517
+    m_Localized: Orbital Decay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963518
+    m_Localized: Horizon Radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963519
+    m_Localized: Pull Radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963520
+    m_Localized: Position X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963521
+    m_Localized: Position Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963522
+    m_Localized: "Consume & Respawn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963523
+    m_Localized: "Center (0, 0)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963524
+    m_Localized: Black Hole Radii
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963525
+    m_Localized: GRID CLUSTERING LOAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963526
+    m_Localized: Position
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963527
+    m_Localized: Pulled / At Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963528
+    m_Localized: Swallowed Planets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963529
+    m_Localized: Grid Regime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963530
+    m_Localized: "Stable (Spread)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963531
+    m_Localized: High Density
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963532
+    m_Localized: "O(N\xB2) Collapse"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SimulatorUI_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: b00d4b5301b01ef1cacfbdd677fae7d8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 897409024
+    m_Localized: CONTROLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926769152
+    m_Localized: "Modo de Colisi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963456
+    m_Localized: "Distribuci\xF3n Espacial"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963457
+    m_Localized: "Planetas en \xD3rbita"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963458
+    m_Localized: Ancho de Celda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963459
+    m_Localized: "Depuraci\xF3n Visual"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963460
+    m_Localized: "Mostrar Cuadr\xEDcula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963461
+    m_Localized: Mapa de Calor de Celdas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963462
+    m_Localized: Resaltar Colisiones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963463
+    m_Localized: Vecinos Seleccionados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963464
+    m_Localized: Pausar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963465
+    m_Localized: Reanudar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963466
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963467
+    m_Localized: Ejecutar Benchmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963468
+    m_Localized: "ESTAD\xCDSTICAS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963469
+    m_Localized: Planetas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963470
+    m_Localized: Pares Candidatos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963471
+    m_Localized: Colisiones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963472
+    m_Localized: "Reducci\xF3n de Pares"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963473
+    m_Localized: "Construcci\xF3n Grid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963474
+    m_Localized: Lista Vecinos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963475
+    m_Localized: "CPU -> GPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963476
+    m_Localized: Compute Shader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963477
+    m_Localized: "GPU -> CPU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963478
+    m_Localized: "Total Colisi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963479
+    m_Localized: Tiempo de Frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963480
+    m_Localized: Celdas Ocupadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963481
+    m_Localized: "M\xE1x. por Celda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963488
+    m_Localized: Clic izquierdo en un planeta para inspeccionar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963489
+    m_Localized: RESULTADOS DEL BENCHMARK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963500
+    m_Localized: "Fuerza Bruta (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963501
+    m_Localized: "Uniform Grid (CPU)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963502
+    m_Localized: Uniform Grid + GPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963503
+    m_Localized: Uniforme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963504
+    m_Localized: Sistemas Agrupados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963505
+    m_Localized: "\xD3rbita Agujero Negro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963506
+    m_Localized: Dispersa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963507
+    m_Localized: "Par\xE1metros de Planetas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963508
+    m_Localized: Radio Planetas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963509
+    m_Localized: Veloc. Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963510
+    m_Localized: Elasticidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963511
+    m_Localized: AGUJERO NEGRO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963512
+    m_Localized: Gravedad Activa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963513
+    m_Localized: Mover con Clic Izquierdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963514
+    m_Localized: Clic derecho o arrastra en pantalla para mover el Agujero Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963515
+    m_Localized: Gravedad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963516
+    m_Localized: Vel. Orbital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963517
+    m_Localized: Decaimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963518
+    m_Localized: Horizonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963519
+    m_Localized: "Radio Atracci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963520
+    m_Localized: "Posici\xF3n X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963521
+    m_Localized: "Posici\xF3n Y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963522
+    m_Localized: Absorber y Reaparecer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963523
+    m_Localized: "Centrar (0, 0)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963524
+    m_Localized: Radios del Agujero Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963525
+    m_Localized: "CARGA DE AGLOMERACI\xD3N DE RED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963526
+    m_Localized: "Posici\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963527
+    m_Localized: "Atra\xEDdos / En N\xFAcleo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963528
+    m_Localized: Planetas Absorbidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963529
+    m_Localized: "R\xE9gimen de Red"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963530
+    m_Localized: "Estable (Disperso)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963531
+    m_Localized: Alta Densidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930963532
+    m_Localized: "Colapso O(N\xB2)"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

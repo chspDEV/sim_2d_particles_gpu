@@ -1,0 +1,185 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="SimulatorHUD.uss" />
+    <ui:VisualElement name="HudRoot" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement name="LeftPanel" class="panel" picking-mode="Position">
+            <ui:VisualElement class="panel-header">
+                <ui:Label name="TitleControls" text="CONTROLES" class="title-text" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="ControlsScroll" class="controls-scroll">
+                <ui:Label name="LblMode" text="Modo de Colisão" class="section-label" />
+                <ui:DropdownField name="DropdownMode" class="dropdown-field" focusable="true" />
+
+                <ui:Label name="LblDistribution" text="Distribuição" class="section-label" />
+                <ui:DropdownField name="DropdownDistribution" class="dropdown-field" focusable="true" />
+
+                <ui:Label name="LblParticles" text="Planetas em Órbita" class="section-label" />
+                <ui:VisualElement class="preset-row">
+                    <ui:Button name="BtnCount100" text="100" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCount500" text="500" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCount1000" text="1K" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCount5000" text="5K" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCount10000" text="10K" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCount20000" text="20K" class="preset-btn" focusable="true" />
+                </ui:VisualElement>
+                <ui:SliderInt name="SliderCount" low-value="10" high-value="20000" value="1500" show-input-field="true" class="slider-control" focusable="true" />
+
+                <ui:Label name="LblCellSize" text="Largura da Célula" class="section-label" />
+                <ui:VisualElement class="preset-row">
+                    <ui:Button name="BtnCell2r" text="2r" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCell3r" text="3r" class="preset-btn" focusable="true" />
+                    <ui:Button name="BtnCell4r" text="4r" class="preset-btn" focusable="true" />
+                </ui:VisualElement>
+                <ui:Slider name="SliderCellMult" low-value="2" high-value="6" value="2" show-input-field="true" class="slider-control" focusable="true" />
+
+                <ui:VisualElement class="section-box">
+                    <ui:Label name="LblPlanetParams" text="Parâmetros dos Planetas" class="section-label" />
+                    <ui:Slider name="SliderPlanetRadius" label="Raio dos Planetas" low-value="0.05" high-value="0.80" value="0.22" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderPlanetSpeed" label="Velocidade Base" low-value="0" high-value="20" value="4.5" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderRestitution" label="Elasticidade" low-value="0.05" high-value="1" value="0.60" show-input-field="true" class="slider-control" focusable="true" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="section-box">
+                    <ui:Label name="TitleBlackHole" text="BURACO NEGRO" class="section-label-accent" />
+                    <ui:Toggle name="ToggleBhActive" text="Gravidade Ativa" value="true" class="toggle-item" focusable="true" />
+                    <ui:Toggle name="ToggleBhPlaceMode" text="Mover com Clique Esquerdo" value="false" class="toggle-item" focusable="true" />
+                    <ui:Label name="LblBhPlaceHint" text="Dica: Clique direito ou arraste na tela para posicionar o Buraco Negro" class="hint-label" />
+                    <ui:Slider name="SliderBhGravity" label="Força Gravitacional" low-value="0" high-value="150" value="32" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhSpin" label="Velocidade Orbital" low-value="0" high-value="25" value="6.5" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhDamping" label="Decaimento Orbital" low-value="0" high-value="3" value="0.35" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhCoreRadius" label="Raio do Horizonte" low-value="0.3" high-value="6" value="1.1" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhPullRadius" label="Raio de Atração" low-value="2" high-value="55" value="28" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhPosX" label="Posição X" low-value="-19" high-value="19" value="0" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Slider name="SliderBhPosY" label="Posição Y" low-value="-11" high-value="11" value="0" show-input-field="true" class="slider-control" focusable="true" />
+                    <ui:Toggle name="ToggleBhConsume" text="Engolir e Respawnar" value="false" class="toggle-item" focusable="true" />
+                    <ui:Button name="BtnBhCenter" text="Centralizar (0, 0)" class="action-btn" focusable="true" />
+                </ui:VisualElement>
+
+                <ui:Label name="LblDebug" text="Debug Visual" class="section-label" />
+                <ui:Toggle name="ToggleGrid" text="Mostrar Grid" value="true" class="toggle-item" focusable="true" />
+                <ui:Toggle name="ToggleOccupied" text="Células Ocupadas" value="true" class="toggle-item" focusable="true" />
+                <ui:Toggle name="ToggleCollisions" text="Destacar Colisões" value="true" class="toggle-item" focusable="true" />
+                <ui:Toggle name="ToggleNeighbors" text="Vizinhos Selecionados" value="true" class="toggle-item" focusable="true" />
+                <ui:Toggle name="ToggleBhGizmos" text="Raios do Buraco Negro" value="true" class="toggle-item" focusable="true" />
+            </ui:ScrollView>
+
+            <ui:VisualElement class="divider" />
+            <ui:Slider name="SliderSimSpeed" label="Vel. Simulação" low-value="0.1" high-value="3" value="1" show-input-field="true" class="slider-control" focusable="true" />
+            <ui:VisualElement class="row">
+                <ui:Button name="BtnPause" text="Pausar" class="action-btn" focusable="true" />
+                <ui:Button name="BtnReset" text="Reiniciar" class="action-btn" focusable="true" />
+            </ui:VisualElement>
+            <ui:Button name="BtnBenchmark" text="Executar Benchmark" class="benchmark-btn" focusable="true" />
+            <ui:ProgressBar name="BenchmarkProgress" low-value="0" high-value="1" class="progress-bar" />
+            <ui:Label name="LblBenchmarkStatus" text="" class="status-label" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="TopCollapsePanel" class="collapse-bar-wrap" picking-mode="Ignore">
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyCollapseLoad" text="CARGA DE AGLOMERAÇÃO DA GRADE" class="stat-key" />
+                <ui:Label name="ValCollapseLoad" text="0.0%" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="collapse-bar-track">
+                <ui:VisualElement name="CollapseBarFill" class="collapse-bar-fill" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="RightPanel" class="panel panel-right" picking-mode="Position">
+            <ui:VisualElement class="panel-header">
+                <ui:Label name="TitleStats" text="ESTATÍSTICAS" class="title-text" />
+                <ui:Label name="ValFps" text="0 FPS" class="stat-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyParticles" text="Planetas" class="stat-key" />
+                <ui:Label name="ValParticles" text="0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyCandidates" text="Pares Candidatos" class="stat-key" />
+                <ui:Label name="ValCandidates" text="0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyCollisions" text="Colisões" class="stat-key" />
+                <ui:Label name="ValCollisions" text="0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyReduction" text="Redução de Pares" class="stat-key" />
+                <ui:Label name="ValReduction" text="0%" class="stat-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyGridBuild" text="Construção Grid" class="stat-key" />
+                <ui:Label name="ValGridBuild" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyNeighborBuild" text="Lista Vizinhos" class="stat-key" />
+                <ui:Label name="ValNeighborBuild" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyCpuGpu" text="CPU -> GPU" class="stat-key" />
+                <ui:Label name="ValCpuGpu" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyShader" text="Compute Shader" class="stat-key" />
+                <ui:Label name="ValShader" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyGpuCpu" text="GPU -> CPU" class="stat-key" />
+                <ui:Label name="ValGpuCpu" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyTotalCollision" text="Total Colisão" class="stat-key" />
+                <ui:Label name="ValTotalCollision" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyFrameTime" text="Frame Time" class="stat-key" />
+                <ui:Label name="ValFrameTime" text="0.000 ms" class="stat-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyCells" text="Células Ocupadas" class="stat-key" />
+                <ui:Label name="ValCells" text="0 / 0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyMaxCell" text="Máx. por Célula" class="stat-key" />
+                <ui:Label name="ValMaxCell" text="0" class="stat-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+            <ui:Label name="LblBlackHoleStatsSection" text="BURACO NEGRO" class="section-label-accent" />
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyBhPos" text="Posição" class="stat-key" />
+                <ui:Label name="ValBhPos" text="(0.0, 0.0)" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyBhCaptured" text="Planetas Atraídos / Núcleo" class="stat-key" />
+                <ui:Label name="ValBhCaptured" text="0 / 0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyBhSwallowed" text="Planetas Engolidos" class="stat-key" />
+                <ui:Label name="ValBhSwallowed" text="0" class="stat-val" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row">
+                <ui:Label name="KeyBhState" text="Regime da Grade" class="stat-key" />
+                <ui:Label name="ValBhState" text="Estável" class="stat-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="divider" />
+            <ui:Label name="LblSelection" text="Clique em um planeta para inspecionar" class="status-label" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="BenchmarkModal" class="modal-overlay" picking-mode="Position">
+            <ui:VisualElement class="modal-box">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label name="TitleBenchmarkModal" text="RESULTADOS DO BENCHMARK" class="title-text" />
+                    <ui:Button name="BtnCloseModal" text="X" class="lang-btn" focusable="true" />
+                </ui:VisualElement>
+                <ui:ScrollView name="BenchmarkScroll" class="modal-scroll">
+                    <ui:Label name="LblBenchmarkSummary" text="" class="mono-text" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
