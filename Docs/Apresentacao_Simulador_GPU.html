@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Análise do Colapso da Uniform Grid por Aglomeração Gravitacional</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: #141923;
+    --border: rgba(175, 188, 210, 0.18);
+    --text: #e6eaf2;
+    --muted: #9aa6ba;
+    --accent: #eb983e;
+    --blue: #4ea1ff;
+    --green: #3ddc84;
+    --red: #ff5c5c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+  .deck {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 48px 68px 64px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(circle at 85% 15%, rgba(235, 152, 62, 0.08), transparent 40%),
+                radial-gradient(circle at 15% 85%, rgba(78, 161, 255, 0.07), transparent 45%),
+                var(--bg);
+  }
+  .slide.active { display: flex; }
+  .tag {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  p, li {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  li { padding-left: 22px; position: relative; }
+  li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .highlight { color: var(--accent); font-weight: 700; }
+  .blue { color: var(--blue); font-weight: 700; }
+  .green { color: var(--green); font-weight: 700; }
+  .red { color: var(--red); font-weight: 700; }
+  code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: "Consolas", monospace;
+    font-size: 0.9em;
+    color: #ffd08a;
+  }
+  .chart-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .chart-box img {
+    max-width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+  }
+  .caption {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .flow-box {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    font-size: 16px;
+  }
+  .flow-box strong { display: block; color: var(--accent); margin-bottom: 6px; }
+  .arrow { font-size: 26px; color: var(--blue); font-weight: 700; }
+  .footer {
+    position: fixed;
+    bottom: 16px;
+    left: 68px;
+    right: 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button:hover { border-color: var(--accent); color: #fff; }
+  .authors { margin-top: 24px; font-size: 18px; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    background: rgba(235, 152, 62, 0.16);
+    border: 1px solid rgba(235, 152, 62, 0.45);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active">
+    <div class="tag">Computação Gráfica & Processamento Paralelo</div>
+    <h1>Análise do Colapso da Uniform Grid por Aglomeração Gravitacional em Simulação 2D Acelerada por GPU</h1>
+    <p class="authors">
+      <strong>Autores:</strong> Carlos Henrique de Souza Pinto, Manuela dos Reis Silva, Matheus Teixeira Faria e Vitor Gomes Pontes
+    </p>
+    <div><span class="badge">Unity 6 (6000.3.11f1) • Compute Shaders (HLSL) • UI Toolkit</span></div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="tag">Contextualização</div>
+    <h2>O Problema da Detecção de Colisões em Tempo Real</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Abordagens Clássicas</h3>
+        <ul>
+          <li><strong>Força Bruta:</strong> Complexidade quadrática <span class="red">O(N²)</span> — inviável para milhares de corpos.</li>
+          <li><strong>Uniform Grid:</strong> Divide o espaço em células fixas (<code>2r</code>) e reduz o custo para próximo de <span class="green">O(N)</span> em distribuições homogêneas.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O Problema Investigado</h3>
+        <ul>
+          <li>Quando um atrator gravitacional (<strong>Buraco Negro</strong>) concentra milhares de partículas em poucas células, a densidade local dispara.</li>
+          <li>Isso eleva drasticamente os pares candidatos e degrada tanto a estrutura espacial quanto a integração CPU–GPU.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="tag">Investigação Científica</div>
+    <h2>Pergunta de Pesquisa e Hipótese</h2>
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>Pergunta de Pesquisa</h3>
+      <p>Como a aglomeração progressiva causada pelo Buraco Negro afeta os pares candidatos, a construção da lista de vizinhos na CPU e o desempenho do Compute Shader na GPU?</p>
+    </div>
+    <div class="card">
+      <h3>Hipótese Central</h3>
+      <ul>
+        <li>O aumento de partículas por célula degrada o tempo da <strong>Uniform Grid na CPU</strong>, aproximando-a do comportamento quadrático.</li>
+        <li>O tempo do <strong>Compute Shader na GPU</strong> permanece praticamente constante.</li>
+        <li>O gargalo real da abordagem híbrida desloca-se para a <strong>construção da lista CSR na CPU</strong> e para a <strong>transferência CPU–GPU</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="tag">Arquitetura & Dados</div>
+    <h2>Arquitetura Híbrida e Estrutura CSR</h2>
+    <ul>
+      <li><strong>Por que CSR (Compressed Sparse Row)?</strong> Dois vetores contíguos (<code>NeighborOffsets</code> e <code>NeighborIndices</code>) com filtro <code>i &lt; j</code>: elimina alocações dinâmicas, garante acesso contíguo na VRAM e mapeia diretamente para <code>StructuredBuffer</code>.</li>
+    </ul>
+    <div class="flow">
+      <div class="flow-box"><strong>1. CPU (Preparação)</strong>Atualiza posições, constrói Uniform Grid e lista CSR</div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><strong>2. CPU → GPU</strong>Envio via <code>ComputeBuffer.SetData</code></div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><strong>3. GPU (Compute Shader)</strong>Kernel <code>CSMain</code> (64 threads) testa <code>d² ≤ (2r)²</code></div>
+      <div class="arrow">→</div>
+      <div class="flow-box"><strong>4. GPU → CPU</strong>Leitura (<code>GetData</code>) e resolução física na CPU</div>
+    </div>
+    <p class="caption" style="margin-top: 18px;">Figura 5: Fluxo de processamento da arquitetura híbrida CPU-GPU.</p>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="tag">Metodologia</div>
+    <h2>Metodologia Experimental e Validação</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ambiente & Repetições</h3>
+        <ul>
+          <li><code>BenchmarkRunner</code> automatizado na Unity 6.</li>
+          <li><strong>3 baterias completas</strong>, 5 repetições por cenário (1 amostra/bateria para Força Bruta em N = 20.000).</li>
+          <li><strong>Validação:</strong> <span class="green">100% de exatidão</span> comparado à Força Bruta até N = 5.000.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Variáveis Testadas</h3>
+        <ul>
+          <li><strong>Estratégias:</strong> Força Bruta, Uniform Grid CPU, Uniform Grid + GPU.</li>
+          <li><strong>Quantidade (N):</strong> 100 a 20.000 partículas.</li>
+          <li><strong>Distribuições:</strong> Uniforme vs. Buraco Negro (T0 a T170).</li>
+          <li><strong>Largura da célula:</strong> <code>2r</code>, <code>3r</code> e <code>4r</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="tag">Experimento 1</div>
+    <h2>Escalabilidade: N = 100 a 20.000 (Célula 2r)</h2>
+    <div class="chart-box">
+      <img src="graficos/grafico_1_tempo_vs_n.svg" alt="Gráfico 1" />
+    </div>
+    <ul style="margin-top: 14px;">
+      <li><strong>Uniforme (20K):</strong> Força Bruta <span class="red">1.674,70 ms</span> vs. Grid CPU <span class="blue">13,80 ms</span> (<strong>121× mais rápida</strong>).</li>
+      <li><strong>Buraco Negro (20K):</strong> Máx/Célula salta de 12 para <strong>135</strong>; candidatos sobem <strong>9,2×</strong> (3,37M); <span class="green">Grid + GPU (59,66 ms) supera Grid CPU (74,33 ms)</span>.</li>
+    </ul>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="tag">Experimento 2</div>
+    <h2>Curva Progressiva do Colapso (N = 5.000)</h2>
+    <div class="grid-2">
+      <div class="chart-box">
+        <img src="graficos/grafico_2_curva_colapso.svg" alt="Gráfico 2" />
+      </div>
+      <div class="card">
+        <h3>Evolução Temporal (T0 → T170)</h3>
+        <ul>
+          <li>Células ocupadas caem de <strong>1.808 para 522</strong>.</li>
+          <li>Máximo por célula sobe de <strong>10 para 40</strong>.</li>
+          <li>Pares candidatos crescem <strong>~6×</strong> (57.574 → 343.182).</li>
+          <li>Tempo Grid CPU sobe de <strong>2,56 ms</strong> para <strong>8,28 ms</strong> (pico de 8,41 ms em T110).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="tag">Experimento 3</div>
+    <h2>Impacto da Largura da Célula (N = 5.000)</h2>
+    <div class="chart-box">
+      <img src="graficos/grafico_3_largura_celula.svg" alt="Gráfico 3" />
+    </div>
+    <ul style="margin-top: 14px;">
+      <li><strong>Uniforme:</strong> 2r (23.191 cand. | 1,54 ms) → 3r (52.210 | 2,12 ms) → 4r (91.727 | 2,72 ms).</li>
+      <li><strong>Buraco Negro:</strong> 2r (324.029 cand. | 7,96 ms) → 3r (711.292 | 13,69 ms) → 4r (1.214.410 | 20,37 ms).</li>
+      <li><strong>Conclusão:</strong> Células maiores que o diâmetro (<code>2r</code>) multiplicam falsos candidatos em até <strong>4×</strong> sem ganho na construção.</li>
+    </ul>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="tag">Experimento 4</div>
+    <h2>Anatomia do Tempo: CPU vs. GPU</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Compute Shader (GPU)</h3>
+        <ul>
+          <li>Praticamente constante entre <span class="green">0,004 ms e 0,018 ms</span> em todos os cenários.</li>
+          <li>Apenas <span class="green">0,014 ms</span> para processar <strong>3,37 milhões de pares</strong> em N = 20.000.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Onde está o Gargalo? (N = 5.000)</h3>
+        <ul>
+          <li>Envio CPU → GPU (<code>SetData</code>): <strong>0,027 ms a 0,144 ms</strong> (irrelevante).</li>
+          <li>Leitura GPU → CPU (<code>GetData</code> síncrono): <span class="red">3,850 ms a 10,046 ms</span> (principal gargalo).</li>
+          <li>Somado ao CSR na CPU, explica por que GPU só vence em alta escala sob colapso.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="tag">Discussão</div>
+    <h2>A Hipótese foi Confirmada?</h2>
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>Confirmação dos Pontos Centrais</h3>
+      <p>Sim: o Compute Shader é massivamente paralelo e constante, e o gargalo híbrido concentra-se na preparação CSR na CPU e na leitura síncrona GPU → CPU.</p>
+    </div>
+    <div class="card">
+      <h3>Ressalva Científica Importante</h3>
+      <p>Embora a Uniform Grid degrade <strong>5,4×</strong> sob colapso gravitacional, os <strong>3,37 milhões</strong> de candidatos em N = 20.000 representam apenas <strong>~1,7%</strong> dos ~200 milhões de pares da Força Bruta — portanto, ela <strong>não atinge</strong> o comportamento quadrático completo O(N²).</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide">
+    <div class="tag">Conclusão & Demonstração</div>
+    <h2>Conclusão e Trabalhos Futuros</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Síntese</h3>
+        <ul>
+          <li>Uniform Grid é até <strong>121× mais rápida</strong> que a Força Bruta.</li>
+          <li>Aglomeração degrada a grade, e a GPU compensa na arquitetura híbrida em alta escala sob colapso (N = 20.000).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Trabalhos Futuros</h3>
+        <ul>
+          <li>Construir a Uniform Grid e a lista CSR diretamente na GPU.</li>
+          <li>Mover a resolução física para a GPU, eliminando o <code>GetData</code> síncrono.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <span id="counter">Slide 1 / 11</span>
+  <div class="nav-btns">
+    <button onclick="prev()">◀ Anterior</button>
+    <button onclick="next()">Próximo ▶</button>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  const counter = document.getElementById("counter");
+  let idx = 0;
+
+  function show(i) {
+    slides[idx].classList.remove("active");
+    idx = (i + slides.length) % slides.length;
+    slides[idx].classList.add("active");
+    counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+  }
+  function next() { show(idx + 1); }
+  function prev() { show(idx - 1); }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") next();
+    if (e.key === "ArrowLeft") prev();
+  });
+</script>
+</body>
+</html>
